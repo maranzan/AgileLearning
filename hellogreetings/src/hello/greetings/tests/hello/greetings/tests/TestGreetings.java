@@ -3,7 +3,7 @@ package hello.greetings.tests;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
-import hello.greetings.Greetings;
+import hello.greetings.hal.Greetings;
 
 public class TestGreetings {
 

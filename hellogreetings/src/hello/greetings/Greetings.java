@@ -1,4 +1,4 @@
-package hello.greetings;
+package hello.greetings.hal;
 import java.io.PrintStream;
 public class Greetings {
 
