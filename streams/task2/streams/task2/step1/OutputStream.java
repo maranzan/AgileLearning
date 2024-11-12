@@ -2,6 +2,9 @@ package streams.task2.step1;
 
 public class OutputStream {
 
+	
+	byte[] buffer;
+	int position = 0;
   /**
    * Constructs an output stream from an array of bytes
    * Do NOT copy the buffer, alias it.
@@ -9,7 +12,8 @@ public class OutputStream {
    */
   public OutputStream(byte[] buff) {
     // TODO
-    throw new RuntimeException("NYI");
+	  
+	  this.buffer = buff;
   }
 
   /**
@@ -19,6 +23,7 @@ public class OutputStream {
    */
   public void write(byte value) {
     // TODO
-    throw new RuntimeException("NYI");
+	  buffer[position] = value;
+	  position++;
   }
 }

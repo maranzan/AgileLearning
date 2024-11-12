@@ -1,14 +1,17 @@
 package streams.task2.step1;
 
 public class InputStream {
-
+	
+	private int position;
+	private byte[] buffer;
   /**
    * Constructs an input stream from an array of bytes.
    * Do NOT copy the buffer, alias it.
    */
   public InputStream(byte[] buff) {
     // TODO
-    throw new RuntimeException("NYI");
+	  position = 0;
+	  this.buffer = buff;
   }
 
   /**
@@ -20,6 +23,9 @@ public class InputStream {
    */
   public byte read() {
     // TODO
-    throw new RuntimeException("NYI");
+	  byte oct = buffer[position];
+	  position++;
+	  return oct;
+	  
   }
 }
