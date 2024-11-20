@@ -1,6 +1,6 @@
 package streams.task2.step2;
 
-import java.io.EOFException;
+//import java.io.EOFException;
 
 /*
  * This is an implementation of an input stream that
@@ -13,13 +13,19 @@ import java.io.EOFException;
  */
 
 public class InputStream {
-
+	
+	
+	byte[] is;
+	private int position;
+	private int taille;
   /**
-   * Constructs an input stream from the given output stream
+   * Constructs an 	input stream from the given output stream
    */
   public InputStream(OutputStream s) {
     // TODO
-    throw new RuntimeException("NYI");
+	taille = s.getSize();
+    is = s.getBytes();
+    position = 0;
   }
 
   /**
@@ -30,7 +36,12 @@ public class InputStream {
    */
   public int available() {
     // TODO
-    throw new RuntimeException("NYI");
+	  if(position<taille) { 
+		  return taille - position;
+	  }
+	  else {
+		  return -1;
+	  }
   }
   
   /**
@@ -40,8 +51,13 @@ public class InputStream {
    * @throws IllegalStateException if there are no more byte to read
    */
   public byte read() {
-    // TODO
-    throw new RuntimeException("NYI");
-  }
+	    if (available() > 0) {
+	    	byte n_byte = is[position];
+	    	position++;
+	        return n_byte;
+	    } else {
+	        throw new IllegalStateException("Aucun octet disponible à lire.");
+	    }
+	}
   
 }

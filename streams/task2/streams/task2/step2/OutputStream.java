@@ -13,6 +13,10 @@ package streams.task2.step2;
  */
 
 public class OutputStream {
+	
+	byte[] array;
+	int del;
+	int compteur = 0;
   
   /**
    * Constructs an output stream with an initial capacity
@@ -23,7 +27,8 @@ public class OutputStream {
    */
   public OutputStream(int capacity, int delta) {
     // TODO
-    throw new RuntimeException("NYI");
+	  array = new byte[capacity];
+	  del = delta;
   }
   
   /**
@@ -32,7 +37,7 @@ public class OutputStream {
    */
   public byte[] getBytes() { 
     // TODO
-    throw new RuntimeException("NYI");
+	  return array;
   }
 
   /**
@@ -41,7 +46,7 @@ public class OutputStream {
    */
   public int getSize() {
     // TODO
-    throw new RuntimeException("NYI");
+    return compteur;
   }
 
   /**
@@ -52,6 +57,18 @@ public class OutputStream {
    */
   public void write(byte value) {
     // TODO
-    throw new RuntimeException("NYI");
+	  if(compteur<array.length) {
+		  array[compteur] = value;
+		  compteur++;
+	  }
+	  else {
+		  byte[] array2 = new byte[array.length + del];
+		  for(int i = 0; i<array.length; i++) {
+			  array2[i] = array[i];
+		  }
+		  this.array = array2;
+		  array[compteur] = value;
+		  compteur++;
+	  }
   }
 }
