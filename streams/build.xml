@@ -33,9 +33,9 @@
 			  Adapt the following source paths,
 			  you need a line per source folder
 			  in your Eclipse project.
-			-->			
-			<src path="src"/>
+			-->
 			<src path="task1"/>
+			<src path="task2"/>
 			<classpath refid="jars.classpath" />
 		</javac>
 	</target>
