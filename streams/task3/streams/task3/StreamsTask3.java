@@ -47,8 +47,9 @@ public class StreamsTask3 {
     OutputStream os = new OutputStream(32,16);
     DataOutputStream dos = new DataOutputStream(os);
     int size = rand.nextInt(1000) + 64;
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < size; i++) {
       dos.writeInt(i);
+    }
     System.out.printf(" - wrote %d integers\n",size);
     
     InputStream is = new InputStream(os); 

@@ -23,7 +23,8 @@ public class DataOutputStream {
    */
   public void writeDouble(double value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	long l = Double.doubleToLongBits(value);
+	writeLong(l);
   }
 
   /**
@@ -32,7 +33,8 @@ public class DataOutputStream {
    */
   public void writeFloat(float value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	  int i = Float.floatToIntBits(value);
+	  writeInt(i);
   }
 
   /**
@@ -41,7 +43,10 @@ public class DataOutputStream {
    */
   public void writeLong(long value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	  int i0 = (int) ((value >> 32) & 0xFF);
+	  int i1 = (int) ((value >> 0) & 0xFF);
+	  writeInt(i0);
+	  writeInt(i1);
   }
 
   /**
@@ -50,7 +55,10 @@ public class DataOutputStream {
    */
   public void writeInt(int value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	  short s0 = (short) ((value & 0xFFFF0000) >> 16 );
+	  short s1 = (short) ((value) & 0xFFFF);
+	  writeShort(s0);
+	  writeShort(s1);
   }
   
   /**
@@ -59,7 +67,10 @@ public class DataOutputStream {
    */
   public void writeShort(short value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	  byte b0 = (byte) ((value >> 8) & 0xFF);
+	  byte b1 = (byte) ((value >> 0) & 0xFF);
+	  writeByte(b0);
+	  writeByte(b1);
   }
 
   /**
@@ -67,7 +78,7 @@ public class DataOutputStream {
    */
   public void writeByte(byte value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+    os.write(value);
   }
 
   /**
@@ -76,7 +87,14 @@ public class DataOutputStream {
    */
   public void writeBoolean(boolean value) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	byte b;
+    if (value) {
+    	b=0x01;
+    }
+    else {
+    	b=0x00;
+    }
+    os.write(b);
   }
 
   /**
@@ -84,7 +102,8 @@ public class DataOutputStream {
    */
   public void writeChar(char c) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+	byte b = (byte)c;
+	os.write(b);
   }
 
   /**
@@ -93,7 +112,10 @@ public class DataOutputStream {
    */
   public void writeUTF(String s) {
     // TODO
-    throw new RuntimeException("Not Yet Implemented");
+    for(int i = 0; i<s.length();i++ ) {
+    	writeChar(s.charAt(i));
+    }
+   writeChar('\0');
   }
 
 }
