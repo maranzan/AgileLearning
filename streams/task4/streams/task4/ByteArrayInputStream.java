@@ -24,15 +24,14 @@ public class ByteArrayInputStream implements InputStream  {
     public ByteArrayInputStream(ByteArrayOutputStream s) {
     	buff = s.getBytes();
     	off = 0;
-    	taille = buff.length;
+    	taille = s.getSize();
     	position = off;
     }
     
 
     public int available() {
-        // TODO
-    	  if(position<buff.length) { 
-    		  return buff.length - position;
+    	  if(position<taille) { 
+    		  return taille - position;
     	  }
     	  else {
     		  return -1;
