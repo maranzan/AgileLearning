@@ -20,6 +20,7 @@ public class ByteArrayInputStream implements InputStream  {
     	this.buff = buffer;
     	off = 0;
     	position = off;
+    	taille = buff.length;
     }
     public ByteArrayInputStream(ByteArrayOutputStream s) {
     	buff = s.getBytes();
@@ -30,7 +31,7 @@ public class ByteArrayInputStream implements InputStream  {
     
 
     public int available() {
-    	  if(position<taille) { 
+    	  if(position<=taille) { 
     		  return taille - position;
     	  }
     	  else {
