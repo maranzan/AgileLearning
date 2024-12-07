@@ -1,8 +1,8 @@
-package streams.task4;
+package oop.streams;
+
 
 import java.nio.charset.StandardCharsets;
 
-import streams.task2.step2.InputStream;
 
 /**
  * This is an data input stream that wraps an input stream of bytes, allowing to
@@ -15,7 +15,7 @@ import streams.task2.step2.InputStream;
 public class DataInputStream {
 	InputStream is;
 
-	DataInputStream(InputStream is) {
+	public DataInputStream(InputStream is) {
 		this.is = is;
 	}
 

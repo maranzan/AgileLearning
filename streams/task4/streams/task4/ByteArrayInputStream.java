@@ -31,7 +31,7 @@ public class ByteArrayInputStream implements InputStream  {
     
 
     public int available() {
-    	  if(position<=taille) { 
+    	  if(position<taille) {
     		  return taille - position;
     	  }
     	  else {
