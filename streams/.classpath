@@ -4,6 +4,7 @@
 	<classpathentry kind="src" path="task2"/>
 	<classpathentry kind="src" path="task3"/>
 	<classpathentry kind="src" path="task4"/>
+	<classpathentry kind="src" path="task5"/>
 	<classpathentry kind="lib" path="tests.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/jdk-11">
 		<attributes>
