@@ -1,5 +1,6 @@
 package oop.streams.wjs;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 
 import oop.streams.InputStream;
@@ -11,6 +12,9 @@ public class WrappedJavaInputStream implements InputStream {
   public WrappedJavaInputStream(java.io.InputStream is) {
     m_is = is;
   }
+  public WrappedJavaInputStream(FileInputStream fis) {
+	    m_is = fis;
+	  }
 
   @Override
   public int available() {

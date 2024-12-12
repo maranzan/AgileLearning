@@ -6,7 +6,7 @@ public class HangedMan {
 
 	static char[] currentWord;
 	static char[] guessedWord;
-	static int remainingTries;
+	public int remainingTries;
 	static boolean validLetter;
 
 	/*
@@ -40,6 +40,17 @@ public class HangedMan {
 			guessedWord[i] = '_';
 		}
 		remainingTries = 10;
+	}
+	
+	
+	public void newGame(int n,int ntries)  {
+
+		currentWord = words2[n];
+		guessedWord = new char[currentWord.length];
+		for (int i = 0; i < currentWord.length; i++) {
+			guessedWord[i] = '_';
+		}
+		remainingTries = ntries;
 	}
 
 	/*

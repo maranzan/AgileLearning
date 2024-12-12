@@ -26,7 +26,7 @@ public class ByteArrayOutputStream implements OutputStream {
      * written to this output stream.
      */
     public byte[] getBytes() {
-    	position = 0;
+    	//position = 0;
     	return buff;
     }
 
