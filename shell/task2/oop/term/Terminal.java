@@ -19,12 +19,63 @@ package oop.term;
 
 import oop.graphics.Canvas;
 import oop.graphics.Graphics;
+import oop.graphics.Color;
+import oop.graphics.Font;
+//import oop.graphics.Graphics.Colors;
 import oop.shell.ITerminal;
+import oop.tasks.Task;
 
 public class Terminal implements ITerminal {
 
+	Canvas canvas;
+	Graphics g;
+	Text text;
+	Cursor cursor;
+	String fontName;
+	int fontSize;
+	Listener listener;
+	Font font;
+
+    Color BackgroundColor = Graphics.Colors.black;
+    Color textColor = Graphics.Colors.green;
+    
+    
+  
+	  
+
+	
   public Terminal(Canvas canvas, String fontName, int fontSize) {
-    throw new RuntimeException("Not Implemented Yet");
+	  
+    this.canvas = canvas;
+    this.fontName = fontName;
+    this.fontSize = fontSize;
+    
+    
+    //debut d'initialisation du cursor, fin dans paint
+    cursor = new Cursor(0, 0);
+    cursor.setCanvas(canvas);
+    
+    text = new Text(canvas);
+    text.setColor(textColor);
+    
+    cursor.setText(text);
+    cursor.setColor(textColor, BackgroundColor);
+    
+    text = new Text(canvas);
+    text.setColor(textColor);
+    
+  //affiche le curseur dès que possible
+	Task task = Task.task();
+	task.post(new Runnable() {
+		public void run() {
+			cursor.visible = !cursor.visible;
+			canvas.repaint();
+			Task.task().post(this, 500);
+		}
+	});
+
+
+    
   }
   
   /*
@@ -36,95 +87,129 @@ public class Terminal implements ITerminal {
    * its own width, for a given font.
    */
   public void clicked(int x, int y) {
-    throw new RuntimeException("Not Implemented Yet");
-  }
+	  cursor.Goto_pix(x, y);
+	  canvas.repaint();
+	  }
   
   /*
    * Request this terminal to repaint itself
    * on the given canvas with the given graphics.
    */
+
   public void paint(Canvas canvas, Graphics g) {
-    throw new RuntimeException("Not Implemented Yet");
+	  
+	this.g = g;
+	cursor.setGraphics(g);
+	text.setGraphics(g);
+	
+	font = g.getFont(fontName, Font.PLAIN, fontSize);
+	
+	
+	//Fond de couleur BackgroundColor
+	g.setColor(BackgroundColor);
+	g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
+	g.setFont(font);
+	
+	text.paint();
+	
+	cursor.setText(text);
+	cursor.setGraphics(g);
+	cursor.setColor(textColor, BackgroundColor);
+	cursor.paint();
+	
+	
   }
 
   @Override
   public int ncols() {
-    throw new RuntimeException("Not Implemented Yet");
+    return 0;
   }
 
   @Override
   public int nrows() {
-    throw new RuntimeException("Not Implemented Yet");
+    return 0;
   }
 
   @Override
   public void setCursor(int row, int col) {
-    throw new RuntimeException("Not Implemented Yet");
+    cursor.CordX = col;
+    cursor.CordY = row;
   }
 
   @Override
   public int column() {
-    throw new RuntimeException("Not Implemented Yet");
+    return cursor.CordX;
   }
 
   @Override
   public int row() {
-    throw new RuntimeException("Not Implemented Yet");
+    return cursor.CordY;
   }
 
   @Override
   public void left() {
-    throw new RuntimeException("Not Implemented Yet");
+    cursor.Move(-1,0);
   }
 
   @Override
   public void right() {
-    throw new RuntimeException("Not Implemented Yet");
+	  cursor.Move(1,0);
   }
 
   @Override
   public void up() {
-    throw new RuntimeException("Not Implemented Yet");
+	  cursor.Move(0,-1);
   }
 
   @Override
   public void down() {
-    throw new RuntimeException("Not Implemented Yet");
+	  cursor.Move(0,1);
   }
 
   @Override
-  public void delete() {
-    throw new RuntimeException("Not Implemented Yet");
-  }
+	public void delete() {
+		if (cursor.CordX < text.getLine(cursor.CordY).length()) {
+			char removed_char = text.delete(cursor.CordX, cursor.CordY);
+			if (listener != null) {
+				listener.deleted(cursor.CordX, cursor.CordY, removed_char);
+			}
+		}
+		canvas.repaint();
+	}
 
   @Override
-  public void backspace() {
-    throw new RuntimeException("Not Implemented Yet");
-  }
+	public void backspace() {
+	  cursor.Move(-1, 0);
+	  delete();
+		
+	}
 
   @Override
   public void clear() {
-    throw new RuntimeException("Not Implemented Yet");
+    text.clear(-1);
   }
 
   @Override
   public void clear(int row) {
-    throw new RuntimeException("Not Implemented Yet");
+    text.clear(row);
   }
 
   @Override
   public void enter() {
-    throw new RuntimeException("Not Implemented Yet");
+	 System.out.println(text.getLine(cursor.CordY));
+	 cursor.Move(0,1);
+    
   }
 
   @Override
   public void insert(char c) {
-    throw new RuntimeException("Not Implemented Yet");
+    text.insert(column(), row(), c);
+    cursor.Move(1, 0);
   }
 
   @Override
   public void set(Listener l) {
-    throw new RuntimeException("Not Implemented Yet");
+    this.listener = l;
   }
 
 }
