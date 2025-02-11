@@ -19,7 +19,7 @@ public class Text {
 		//la taille de base du tableau doit alors combler au moins entierement la fenetre
 		text = new StringBuilder[(canvas.getHeight())];
 		for(int i=0; i<canvas.getHeight();i++) {
-			text[i] = new StringBuilder();
+			text[i] = new StringBuilder();	
 		}
 	}
 	
@@ -33,6 +33,9 @@ public class Text {
 	public void clear(int row) {
 		if(row==-1) {
 			text = new StringBuilder[(canvas.getHeight())];
+			for(int i=0; i<canvas.getHeight();i++) {
+				text[i] = new StringBuilder();
+			}
 		}
 		else {
 			text[row] = new StringBuilder();
@@ -56,7 +59,7 @@ public class Text {
 		g.setColor(textColor);
 		
 		for (int i = 0; i < text.length; i++) {
-			g.drawString(getLine(i).toString(), 0, font.getHeight() * (i+1));
+			g.drawString(getLine(i).toString(), font.getWidth("$ "), font.getHeight() * (i+1));
 		}
 	}
 	
@@ -75,7 +78,7 @@ public class Text {
 		
 		boolean toLong = true;
 		while(toLong) {
-			if(font.getWidth(getLine(row))>canvas.getWidth()) {
+			if(font.getWidth(getLine(row)+font.getWidth("$ "))>canvas.getWidth()) {
 				text[row+1].insert(0,text[row].charAt(text[row].length()-1));
 				text[row].deleteCharAt(text[row].length()-1);
 				}

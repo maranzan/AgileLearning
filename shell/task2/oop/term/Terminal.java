@@ -35,6 +35,7 @@ public class Terminal implements ITerminal {
 	int fontSize;
 	Listener listener;
 	Font font;
+	public boolean[] isInput;
 
     Color BackgroundColor = Graphics.Colors.black;
     Color textColor = Graphics.Colors.green;
@@ -49,6 +50,12 @@ public class Terminal implements ITerminal {
     this.canvas = canvas;
     this.fontName = fontName;
     this.fontSize = fontSize;
+    
+    isInput = new boolean[canvas.getHeight()];
+    isInput[0]=true;
+    for(int i=1;i<canvas.getHeight();i++) {
+    	isInput[i]=false;
+    }
     
     
     //debut d'initialisation du cursor, fin dans paint
@@ -73,6 +80,14 @@ public class Terminal implements ITerminal {
 			Task.task().post(this, 500);
 		}
 	});
+	Task task2 = Task.task();
+	task2.post(new Runnable() {
+		public void run() {
+			isInput[cursor.CordY]=true;
+			Task.task().post(this, 1);
+		}
+	});
+	
 
 
     
@@ -111,6 +126,12 @@ public class Terminal implements ITerminal {
 	g.setFont(font);
 	
 	text.paint();
+	for(int i = 0; i<canvas.getHeight(); i++) {
+		if(isInput[i]) {
+			g.setColor(textColor);
+			g.drawString("$ ", 0, font.getHeight()*(i+1));
+		}
+	}
 	
 	cursor.setText(text);
 	cursor.setGraphics(g);
@@ -186,18 +207,27 @@ public class Terminal implements ITerminal {
 
   @Override
   public void clear() {
-    text.clear(-1);
+    text.clear(-1);	//le -1 indique a text.clear de tout clear
+    cursor.CordX = 0;
+    cursor.CordY = 0;
+    isInput[0]=true;
+    for(int i=1;i<canvas.getHeight();i++) {
+    	isInput[i]=false;
+    }
+    canvas.repaint();
   }
 
   @Override
   public void clear(int row) {
     text.clear(row);
+    cursor.CordX = 0;
   }
 
   @Override
   public void enter() {
-	 System.out.println(text.getLine(cursor.CordY));
-	 cursor.Move(0,1);
+	  
+	// System.out.println(text.getLine(cursor.CordY));
+	 //cursor.Move(0,1);
     
   }
 

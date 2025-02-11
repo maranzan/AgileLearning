@@ -64,14 +64,14 @@ public class Cursor {
 			
 			//si le curseur est en bout de ligne
 			if (s.length() <= CordX) {
-				g.fillRect(font.getWidth(s), (CordY) * font.getHeight(), font.getWidth('F'), font.getHeight());
+				g.fillRect(font.getWidth(s+"$ "), (CordY) * font.getHeight(), font.getWidth('F'), font.getHeight());
 			}
 			else {
-				g.fillRect(cursor_pos_pix(text.getLine(CordY)), (CordY) * font.getHeight(), font.getWidth(s.charAt(CordX)), font.getHeight());
+				g.fillRect(cursor_pos_pix(text.getLine(CordY))+font.getWidth("$ "), (CordY) * font.getHeight(), font.getWidth(s.charAt(CordX)), font.getHeight());
 				g.setColor(BackgroundColor);
 				StringBuilder c = new StringBuilder(1);
 				c.append(s.charAt(CordX));
-				g.drawString(c.toString(), cursor_pos_pix(text.getLine(CordY)),(CordY+1) * font.getHeight());
+				g.drawString(c.toString(), cursor_pos_pix(text.getLine(CordY))+font.getWidth("$ "),(CordY+1) * font.getHeight());
 				
 			}
 		}
