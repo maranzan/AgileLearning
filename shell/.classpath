@@ -10,5 +10,6 @@
 	<classpathentry kind="src" path="task1"/>
 	<classpathentry excluding="_given/|given/" kind="src" path="given"/>
 	<classpathentry kind="src" path="task2"/>
+	<classpathentry kind="src" path="task3"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
