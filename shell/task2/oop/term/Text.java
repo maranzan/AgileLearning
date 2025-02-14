@@ -12,6 +12,7 @@ public class Text {
 	Canvas canvas;
 	Font font;
 	Color textColor;
+	int P_offset = 0;
 	
 	public Text(Canvas canvas) {
 		this.canvas = canvas;
@@ -59,8 +60,12 @@ public class Text {
 		g.setColor(textColor);
 		
 		for (int i = 0; i < text.length; i++) {
-			g.drawString(getLine(i).toString(), font.getWidth("$ "), font.getHeight() * (i+1));
+			g.drawString(getLine(i).toString(), font.getWidth("$ "), font.getHeight() * (i+1-P_offset));
 		}
+	}
+	
+	public void setOffset(int p) {
+		this.P_offset = p;
 	}
 	
 	

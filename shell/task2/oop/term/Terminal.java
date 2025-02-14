@@ -36,13 +36,10 @@ public class Terminal implements ITerminal {
 	Listener listener;
 	Font font;
 	public boolean[] isInput;
-
+	public int P_offset = 0;
     Color BackgroundColor = Graphics.Colors.black;
     Color textColor = Graphics.Colors.green;
     
-    
-  
-	  
 
 	
   public Terminal(Canvas canvas, String fontName, int fontSize) {
@@ -125,14 +122,16 @@ public class Terminal implements ITerminal {
 	g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 	g.setFont(font);
 	
+	text.setOffset(P_offset);
 	text.paint();
 	for(int i = 0; i<canvas.getHeight(); i++) {
 		if(isInput[i]) {
 			g.setColor(textColor);
-			g.drawString("$ ", 0, font.getHeight()*(i+1));
+			g.drawString("$ ", 0, font.getHeight()*(i+1-P_offset));
 		}
 	}
 	
+	cursor.setOffset(P_offset);
 	cursor.setText(text);
 	cursor.setGraphics(g);
 	cursor.setColor(textColor, BackgroundColor);
@@ -170,21 +169,25 @@ public class Terminal implements ITerminal {
   @Override
   public void left() {
     cursor.Move(-1,0);
+    scrollDown();
   }
 
   @Override
   public void right() {
 	  cursor.Move(1,0);
+	  scrollDown();
   }
 
   @Override
   public void up() {
 	  cursor.Move(0,-1);
+	  scrollDown();
   }
 
   @Override
   public void down() {
 	  cursor.Move(0,1);
+	  scrollDown();
   }
 
   @Override
@@ -195,6 +198,7 @@ public class Terminal implements ITerminal {
 				listener.deleted(cursor.CordX, cursor.CordY, removed_char);
 			}
 		}
+		scrollDown();
 		canvas.repaint();
 	}
 
@@ -202,6 +206,7 @@ public class Terminal implements ITerminal {
 	public void backspace() {
 	  cursor.Move(-1, 0);
 	  delete();
+	  scrollDown();
 		
 	}
 
@@ -214,6 +219,7 @@ public class Terminal implements ITerminal {
     for(int i=1;i<canvas.getHeight();i++) {
     	isInput[i]=false;
     }
+    P_offset = 0;
     canvas.repaint();
   }
 
@@ -228,18 +234,24 @@ public class Terminal implements ITerminal {
 	  
 	// System.out.println(text.getLine(cursor.CordY));
 	 //cursor.Move(0,1);
-    
+	  scrollDown();
   }
 
   @Override
   public void insert(char c) {
     text.insert(column(), row(), c);
     cursor.Move(1, 0);
+    scrollDown();
   }
 
   @Override
   public void set(Listener l) {
     this.listener = l;
   }
-
+  
+  void scrollDown() {
+	  if(cursor.CordY-P_offset > (canvas.getHeight())/font.getHeight()-1) {
+			P_offset++;
+		}
+  }
 }

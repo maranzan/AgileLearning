@@ -1,5 +1,6 @@
 package shell.task3.Commands;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;
 
@@ -14,8 +15,9 @@ public class Set_name implements ICommands{
 	}
 	
 	public void execute(IShell s, ITerminal t, String[] Args) {
-		if(Args.length==3) {
-			e.put(Args[1], Args[2]);
+		if(Args.length>2) {
+			String str = String.join(" ", Arrays.copyOfRange(Args, 2, Args.length));
+			e.put(Args[1], str);
 			t.down();
 		}
 		else {

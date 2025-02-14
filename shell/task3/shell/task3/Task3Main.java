@@ -31,7 +31,7 @@ public class Task3Main implements Runnable {
 
   public static void main(String args[]) {
     EventPump ep = new EventPump();
-    Dimension d = new Dimension(640, 480);
+    Dimension d = new Dimension(1080, 920);
     Task3Main boot = new Task3Main();
     ep.boot(d, boot);
   }
@@ -43,7 +43,7 @@ public class Task3Main implements Runnable {
   public void run() {
     Task task = Task.task();
     m_canvas = (Canvas) task.find("canvas");
-    m_term = new Terminal(m_canvas, "Ubuntu Mono", 18);
+    m_term = new Terminal(m_canvas, "Ubuntu Mono", 36);
     Shell m_shell = new Shell(m_term, 32);
     new PaintListener(m_canvas, m_term);
     new KeyListener(m_canvas, m_term, m_shell);

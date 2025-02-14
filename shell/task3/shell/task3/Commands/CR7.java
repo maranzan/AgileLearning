@@ -13,6 +13,7 @@ public class CR7 implements ICommands{
 			t.insert('u');
 		}
 		t.down();
+		t.down();
 	}
 
 }

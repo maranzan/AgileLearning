@@ -26,118 +26,181 @@ import shell.task2.MouseListener;
 import shell.task3.Commands.*;
 
 public class Shell implements IShell {
-  ITerminal m_term;
-  String m_history[];
-  String prompt = "$ ";
-  Listener listener;
-  int PosX = 0;
-  int PosY = 0;
-  StringBuilder line = new StringBuilder();
-  public Environment env = new Environment();
-  Dicommand dicommand = new Dicommand(this);
+	ITerminal m_term;
+	String m_history[];
+	String prompt = "$ ";
+	Listener listener;
+	int PosX = 0;
+	int PosY = 0;
+	StringBuilder line = new StringBuilder();
+	public Environment env = new Environment();
+	Dicommand dicommand = new Dicommand(this);
+	int upAble = 0;
+	int hist_pos = 0;
 
-  /*
-   * DO NOT MODIFY THE SIGNATURE OF THIS CONSTRUCTOR
-   */
-  public Shell(ITerminal term, int capacity) {
-    m_history = new String[capacity];
-    m_term = term;
-    
-  }
+	/*
+	 * DO NOT MODIFY THE SIGNATURE OF THIS CONSTRUCTOR
+	 */
+	public Shell(ITerminal term, int capacity) {
+		m_history = new String[capacity];
+		m_term = term;
 
-  @Override
-  public void pressed(int keyCode, char keyChar) {
-	  if(keyCode == VirtualKeyCodes.VK_BACK_SPACE) {
-	    	if(PosX>0) {
-	    		PosX = m_term.column();
-	    		line.deleteCharAt(PosX-1);
-	    		
-	    	}
-	    }
-	    else if(keyCode == VirtualKeyCodes.VK_DELETE) {
-	    	if(PosX<line.length()) {
-	    		line.deleteCharAt(PosX);
-	    	}
-	    }
-	    else if(keyCode == VirtualKeyCodes.VK_ENTER) {
-	    	for(int i = m_history.length -1 ;i>0 ;i--) {
-	    		m_history[i]=m_history[i-1];
-	    	}
-	    	m_history[0] = line.toString();
-	    	line = new StringBuilder();
-	    	executeCmd(m_history[0]);
-	    	env = dicommand.set_name.getE();
-	    	PosX = m_term.column();
-	    }
-	  PosX = m_term.column();
-	  PosY = m_term.row();
-  }
+	}
 
-  
-  @Override
-  public void released(int keyCode, char keyChar) {
-	  //
-	  }
+	@Override
+	public void pressed(int keyCode, char keyChar) {
+		switch (keyCode) {
+		case VirtualKeyCodes.VK_BACK_SPACE:
+			if (upAble > 0 || PosX > 0) {
+				m_term.backspace();
+				if (PosX > 0) {
+					line.deleteCharAt(PosX - 1);
+					PosX = m_term.column();
 
-  @Override
-  public void typed(char keyChar) {
-	  line.insert(PosX, keyChar);
-	  PosX = m_term.column();
-    
-  }
+				}
+				PosX = m_term.column();
+				PosY = m_term.row();
+			}
+			break;
 
-  @Override
-  public String prompt(String prompt) {
-    String previous = prompt();
-    this.prompt = prompt;
-    return previous;
-  }
+		case VirtualKeyCodes.VK_DELETE:
+			m_term.delete();
+			if (PosX < line.length()) {
+				line.deleteCharAt(PosX);
+			}
+			PosX = m_term.column();
+			PosY = m_term.row();
+			break;
 
-  @Override
-  public String prompt() {
-    return prompt;
-  }
+		case VirtualKeyCodes.VK_ENTER:
+			m_term.enter();
+			for (int i = m_history.length - 1; i > 0; i--) {
+				m_history[i] = m_history[i - 1];
+			}
+			m_history[0] = line.toString();
+			line = new StringBuilder();
+			executeCmd(m_history[0]);
+			env = dicommand.set_name.getE();
+			PosX = m_term.column();
+			PosY = m_term.row();
+			upAble = 0;
+			break;
+		case VirtualKeyCodes.VK_DOWN:
+			m_term.down();
+			upAble++;
+			PosX = m_term.column();
+			PosY = m_term.row();
+			break;
+		case VirtualKeyCodes.VK_UP:
+			if (upAble > 0) {
+				upAble--;
+				m_term.up();
+				PosX = m_term.column();
+				PosY = m_term.row();
+			}
+			else if(m_history[hist_pos]!=null){
+				m_term.clear(PosY);
+				line.delete(0, line.length());
+				char[] cha = m_history[hist_pos].toCharArray();
+				hist_pos++;
+				for(int i = 0; i<cha.length; i++) {
+					m_term.insert(cha[i]);
+					line.append(cha[i]);
+				}
+			}
 
-  @Override
-  public String[] history() {
-    return m_history;
-  }
+			break;
+		case VirtualKeyCodes.VK_RIGHT:
+			if (PosX == line.length()) {
+				upAble++;
+			}
+			m_term.right();
+			PosX = m_term.column();
+			PosY = m_term.row();
+			break;
+		case VirtualKeyCodes.VK_LEFT:
+			if (PosX > 0) {
+				m_term.left();
+				PosX = m_term.column();
+				PosY = m_term.row();
+			} else if (upAble > 0) {
+				upAble--;
+				m_term.left();
+				PosX = m_term.column();
+				PosY = m_term.row();
+			}
+			break;
+		case VirtualKeyCodes.VK_HOME:
+			//pas possible avec ITerminal
+		}
 
-  @Override
-  public String line() {
-    return line.toString();
-  }
+	}
 
-  @Override
-  public String valueOf(String name) {
-    return env.get(name);
-  }
+	@Override
+	public void released(int keyCode, char keyChar) {
+		//
+	}
 
-  @Override
-  public void set(Listener l) {
-    listener = l;
-  }
-  
-  @Override
-  public void set(IRegistry reg) {
-    // Empty implementation is ok for now,
-    // this is ignored in task3
-  }
-  
-  
-  public void executeCmd(String cmd) {
-	  String[] Args = cmd.split(" ");
-	  ICommands c = dicommand.getCmd(Args[0]);
-	  if(!(c == null)) {
-		  c.execute(this, m_term, Args);
-	  }
-	  else {
-		  c = new Unknown();
-		  c.execute(this, m_term, Args);
-	  }
-	  PosX = m_term.column();
-	  PosY = m_term.row();
-  }
+	@Override
+	public void typed(char keyChar) {
+		line.insert(PosX, keyChar);
+		m_term.insert(keyChar);
+		PosX = m_term.column();
+		if (PosX == 0) {
+			upAble++;
+		}
 
+	}
+
+	@Override
+	public String prompt(String prompt) {
+		String previous = prompt();
+		this.prompt = prompt;
+		return previous;
+	}
+
+	@Override
+	public String prompt() {
+		return prompt;
+	}
+
+	@Override
+	public String[] history() {
+		return m_history;
+	}
+
+	@Override
+	public String line() {
+		return line.toString();
+	}
+
+	@Override
+	public String valueOf(String name) {
+		return env.get(name);
+	}
+
+	@Override
+	public void set(Listener l) {
+		listener = l;
+	}
+
+	@Override
+	public void set(IRegistry reg) {
+		// Empty implementation is ok for now,
+		// this is ignored in task3
+	}
+
+	public void executeCmd(String cmd) {
+		String[] Args = cmd.split(" ");
+		ICommands c = dicommand.getCmd(Args[0]);
+		if (!(c == null)) {
+			c.execute(this, m_term, Args);
+		} else {
+			c = new Unknown();
+			c.execute(this, m_term, Args);
+		}
+		PosX = m_term.column();
+		PosY = m_term.row();
+	}
 
 }

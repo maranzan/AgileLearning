@@ -37,26 +37,7 @@ public class KeyListener implements Canvas.KeyListener {
   @Override
   public void pressed(Canvas canvas, int keyCode, char keyChar) {
 	  m_shell.pressed(keyCode, keyChar);
-    //System.out.printf("TextLine: pressed=[%d]\n", keyCode);
-    if (keyCode == VirtualKeyCodes.VK_LEFT ||
-        keyCode == VirtualKeyCodes.VK_KP_LEFT) {
-      m_term.left();
-    } else if (keyCode == VirtualKeyCodes.VK_RIGHT ||
-        keyCode == VirtualKeyCodes.VK_KP_RIGHT) {
-      m_term.right();
-    } else if (keyCode == VirtualKeyCodes.VK_UP ||
-        keyCode == VirtualKeyCodes.VK_KP_UP) {
-      m_term.up();
-    } else if (keyCode == VirtualKeyCodes.VK_DOWN ||
-        keyCode == VirtualKeyCodes.VK_KP_DOWN) {
-      m_term.down();
-    } else if (keyCode == VirtualKeyCodes.VK_DELETE) {
-      m_term.delete();
-    } else if (keyCode == VirtualKeyCodes.VK_BACK_SPACE) {
-      m_term.backspace();
-    } else if (keyCode == VirtualKeyCodes.VK_ENTER) {
-      m_term.enter();
-    }
+    
   }
 
   @Override
@@ -66,7 +47,6 @@ public class KeyListener implements Canvas.KeyListener {
 
   @Override
   public void typed(Canvas canvas, char keyChar) {
-    m_term.insert(keyChar);
     m_shell.typed(keyChar);
   }
 
