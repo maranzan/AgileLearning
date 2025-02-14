@@ -9,6 +9,13 @@ public class History implements ICommands{
 		String[] history = s.history();
 		for(int j = 1; history[j] != null;j++) {
 			t.down();
+			t.insert('[');
+			
+			char character = Character.forDigit(j, 10);
+			t.insert(character);
+			
+			t.insert(']');
+			t.insert(' ');
 			for(int i = 0; i<history[j].length();i++) {
 				t.insert(history[j].toCharArray()[i]);
 			}

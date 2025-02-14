@@ -36,6 +36,7 @@ public class Shell implements IShell {
 	public Environment env = new Environment();
 	Dicommand dicommand = new Dicommand(this);
 	int upAble = 0;
+	int uped = 0;
 	int hist_pos = 0;
 
 	/*
@@ -81,19 +82,51 @@ public class Shell implements IShell {
 			line = new StringBuilder();
 			executeCmd(m_history[0]);
 			env = dicommand.set_name.getE();
+			hist_pos = 0;
+			uped = 0;
 			PosX = m_term.column();
 			PosY = m_term.row();
 			upAble = 0;
 			break;
 		case VirtualKeyCodes.VK_DOWN:
-			m_term.down();
-			upAble++;
-			PosX = m_term.column();
-			PosY = m_term.row();
+			char[] cha;
+			if (uped > 0) {
+				uped--;
+				m_term.down();
+				PosX = m_term.column();
+				PosY = m_term.row();
+			}
+			else if(hist_pos-2>=0 && m_history[hist_pos-2]!=null){
+				
+				m_term.clear(PosY);
+				line.delete(0, line.length());
+				if(hist_pos>0) {
+					hist_pos--;
+					cha = m_history[hist_pos-1].toCharArray();
+				}
+				else {
+					cha = new char[0];
+				}
+				
+				
+				for(int i = 0; i<cha.length; i++) {
+					m_term.insert(cha[i]);
+					line.append(cha[i]);
+				}
+			}
+			else {
+				m_term.clear(PosY);
+				line.delete(0, line.length());
+				cha = new char[0];
+				for(int i = 0; i<cha.length; i++) {
+					m_term.insert(cha[i]);
+					line.append(cha[i]);
+				}
+			}
 			break;
 		case VirtualKeyCodes.VK_UP:
-			if (upAble > 0) {
-				upAble--;
+			if (upAble-uped > 0) {
+				uped++;
 				m_term.up();
 				PosX = m_term.column();
 				PosY = m_term.row();
@@ -101,7 +134,7 @@ public class Shell implements IShell {
 			else if(m_history[hist_pos]!=null){
 				m_term.clear(PosY);
 				line.delete(0, line.length());
-				char[] cha = m_history[hist_pos].toCharArray();
+				cha = m_history[hist_pos].toCharArray();
 				hist_pos++;
 				for(int i = 0; i<cha.length; i++) {
 					m_term.insert(cha[i]);
