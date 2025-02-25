@@ -1,0 +1,52 @@
+package oop.utils;
+
+import oop.streams.InputStream;
+import oop.streams.Stream;
+import oop.streams.Stream.Listener;
+
+public class Consumer {
+	
+	static int numBytes;
+	ConsumerListener l = new ConsumerListener();
+	public byte[] consumedData;
+	int index = 0;
+	InputStream is;
+	
+	public Consumer(InputStream is, int n) {
+		this.is = is;
+		numBytes = n;
+		consumedData = new byte[numBytes];
+	for(int i = 0; i<numBytes; i++) {
+		consumedData[i] = (byte)i;
+	}
+	}
+	
+	public void read() {
+		while(is.available() && !finished()) {
+			consumedData[index] = is.read();
+			System.out.println("Byte consumed : "+index);
+			index++;	
+		}
+		is.set(l);
+	}
+	
+	public boolean finished() {
+		return index == numBytes;
+	}
+		
+	public class ConsumerListener implements Listener{
+		
+		@Override
+		public void available(Stream s) {
+			read();
+		}
+
+		@Override
+		public void closed(Stream s) {
+			s.closed();
+		}
+		
+	}
+}
+
+

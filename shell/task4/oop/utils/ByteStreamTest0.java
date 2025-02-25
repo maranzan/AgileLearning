@@ -1,28 +1,30 @@
 package oop.utils;
 
-import oop.streams.Stream.Listener;
 
 public class ByteStreamTest0 {
-	static int bufferCapacity = 2;
+	static int bufferCapacity = 10;
 	static int numBytes = 100;
-	static byte[] producedData = new byte[numBytes];
+	
 	static byte[] consumedData = new byte[numBytes];
 
 	static ByteOutputStream os = new ByteOutputStream(bufferCapacity);
 	static ByteInputStream is = new ByteInputStream(os);
 	
-	static StreamListener los = new StreamListener();
-
+	static Consumer cons = new Consumer(is, numBytes);
+	static Producer prod = new Producer(os, numBytes);
+	
 	public static void main(String[] args) {
-		os.set(los);
-		
-		
 		// Vérification des données
+		prod.write();
+		cons.read();
+		while(!(cons.finished() && prod.finished())){
+			
+		}
 		boolean success = true;
 		for (int i = 0; i < numBytes; i++) {
-			if (producedData[i] != consumedData[i]) {
+			if (prod.producedData[i] != cons.consumedData[i]) {
 				success = false;
-				System.out.println("Erreur : produit " + producedData[i] + " != consommé " + consumedData[i]);
+				System.out.println("Erreur : produit " + cons.consumedData[i] + " != consommé " + consumedData[i]);
 			}
 		}
 
@@ -33,15 +35,4 @@ public class ByteStreamTest0 {
 		}
 	}
 	
-	static int indexOs = 0;
-	public void write() {
-		os.write(producedData[indexOs]);
-		indexOs++;
-	}
-	
-	static int indexIs = 0;
-	public void read() {
-		os.write(producedData[indexIs]);
-		indexIs++;
-	}
 }

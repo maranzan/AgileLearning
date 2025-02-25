@@ -99,6 +99,7 @@ public class Shell implements IShell {
 			else if(hist_pos-2>=0 && m_history[hist_pos-2]!=null){
 				
 				m_term.clear(PosY);
+				PosX = m_term.column();
 				line.delete(0, line.length());
 				if(hist_pos>0) {
 					hist_pos--;
@@ -116,6 +117,7 @@ public class Shell implements IShell {
 			}
 			else {
 				m_term.clear(PosY);
+				PosX = m_term.column();
 				line.delete(0, line.length());
 				cha = new char[0];
 				for(int i = 0; i<cha.length; i++) {
@@ -123,6 +125,7 @@ public class Shell implements IShell {
 					line.append(cha[i]);
 				}
 			}
+			PosX = m_term.column();
 			break;
 		case VirtualKeyCodes.VK_UP:
 			if (upAble-uped > 0) {
@@ -164,7 +167,15 @@ public class Shell implements IShell {
 			}
 			break;
 		case VirtualKeyCodes.VK_HOME:
-			//pas possible avec ITerminal
+			m_term.setCursor(PosY, 0);
+			PosX = m_term.column();
+			PosY = m_term.row();
+			break;
+			
+		case VirtualKeyCodes.VK_END:
+			m_term.setCursor(PosY, line.length());
+			PosX = m_term.column();
+			PosY = m_term.row();
 		}
 
 	}

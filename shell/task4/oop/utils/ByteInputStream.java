@@ -33,9 +33,10 @@ public class ByteInputStream extends ByteStream implements InputStream {
 
   @Override
   public byte read() {
+	  byte b = m_ring.pull();
     	os.inc_writtingSpace();
     	unRead--;
-    	return m_ring.pull();
+    	return b;
     
   }
 

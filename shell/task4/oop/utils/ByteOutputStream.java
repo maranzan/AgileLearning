@@ -73,6 +73,10 @@ public class ByteOutputStream extends ByteStream implements OutputStream {
 	
 	public void inc_writtingSpace() {
 		writtingSpace++;
+		if(l!=null) {
+			l.available(this);
+		}
+		
 	}
 
 }
