@@ -67,5 +67,6 @@ public class ByteInputStream extends ByteStream implements InputStream {
   
   public void inc_unRead() {
 	  unRead++;
+	  l.available(os);
   }
 }

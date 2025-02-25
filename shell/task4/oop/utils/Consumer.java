@@ -13,6 +13,7 @@ public class Consumer {
 	InputStream is;
 	
 	public Consumer(InputStream is, int n) {
+		is.set(l);
 		this.is = is;
 		numBytes = n;
 		consumedData = new byte[numBytes];

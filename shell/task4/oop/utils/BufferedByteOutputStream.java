@@ -18,6 +18,8 @@
 package oop.utils;
 
 import oop.streams.OutputStream;
+import oop.streams.Stream;
+import oop.streams.Stream.Listener;
 
 /*
  * An instance of this class wraps an output stream
@@ -35,7 +37,8 @@ public class BufferedByteOutputStream implements OutputStream {
 	Chunk c_head;
 	Chunk c_tail;
 	OutputStream os;
-	Listener l;
+	ProducerListener l = new ProducerListener();
+	Listener l2;
 	int buffered = 0;
 	int capacity;
 
@@ -53,8 +56,7 @@ public class BufferedByteOutputStream implements OutputStream {
 
 	@Override
 	public void set(Listener l) {
-		this.l = l;
-		
+		this.l2 = l;
 	}
 
 	@Override
@@ -82,8 +84,14 @@ public class BufferedByteOutputStream implements OutputStream {
 		}
 		c_tail.write(bits); // met sur file d'attente les bits. place disponible pour sûr
 		buffered++;
+		push();
+		
+		
+	}
+	
+	public void push() {
 		while (os.available() && buffered > 0) { // vide la file d'attente si possible
-			if(c_head.readBytes >= capacity && c_head.next != null) {
+			if(c_head.readBytes >= c_head.writtenBytes && c_head.next != null) {
 				c_head = c_head.next;
 			}
 			if (c_head.readBytes < c_head.writtenBytes) {
@@ -92,6 +100,10 @@ public class BufferedByteOutputStream implements OutputStream {
 				buffered--;
 		}
 		}
+		if(buffered > 0) {
+			os.set(l);
+		}
+		
 	}
 
 	@Override
@@ -100,6 +112,20 @@ public class BufferedByteOutputStream implements OutputStream {
 			write(bytes[i]);
 		}
 		return length - offset; // ne refuse jamais d'ecrire
+	}
+	
+public class ProducerListener implements Listener{
+		
+		@Override
+		public void available(Stream s) {
+			push();
+		}
+
+		@Override
+		public void closed(Stream s) {
+			s.closed();
+		}
+		
 	}
 
 }
