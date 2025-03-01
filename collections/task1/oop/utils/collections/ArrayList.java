@@ -42,7 +42,7 @@ public class ArrayList implements IList {
 	   */
 	  public ArrayList(ICollection c) {
 		  list = new Object[c.length()];
-		  System.arraycopy(c, 0, list, 0, c.length());
+		  c.toArray(list);
 		  size = c.length();
 	  }
 	  
