@@ -1,13 +1,13 @@
 package oop.collections.tests;
 
 import oop.collections.ICollection.Iterator;
-import oop.utils.collections.ArrayList;
+import oop.collections.IList;
 
-public class Test_task1_1 {
+public class Test {
 	
-	public boolean run() {
-		System.out.println("\nTest1");
-		ArrayList a = new ArrayList();
+	public boolean run(IList list) {
+		System.out.println("\nTest : "+list.getClass().getSimpleName()+"\n");
+		IList a = list;
 		for(int i = 0; i<200; i++) {
 			a.insertAt(i, i);
 			if(a.length() < i) {
@@ -47,7 +47,7 @@ public class Test_task1_1 {
 		
 		
 		// Test iterator
-        a = new ArrayList();
+        a = list;
         for (int i = 0; i < 200; i++) {
             a.insertAt(i, i);
         }
@@ -91,14 +91,14 @@ public class Test_task1_1 {
         System.out.println("remove	successful");
 		
         
-        for(int i = 0; i < 200; i++) {
+        for(int i = 0; i < 199; i++) {
         	a.updateAt(i, i);
         }
         
         Object[] array = new Object[200];
         a.toArray(array);
 
-        for (int i = 0; i < 200; i++) {
+        for (int i = 0; i < 199; i++) {
             if (!array[i].equals(i)) {
                 System.out.println("! Failure : toArray unsuccessful");
                 return false;
