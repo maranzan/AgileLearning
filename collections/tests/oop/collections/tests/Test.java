@@ -5,6 +5,12 @@ import oop.collections.IList;
 
 public class Test {
 	
+	boolean Show_Details = false;
+	
+	public Test(boolean Show_Details) {
+		this.Show_Details = Show_Details;
+	}
+	
 	public boolean run(IList list) {
 		System.out.println("\nTest : "+list.getClass().getSimpleName()+"\n");
 		IList a = list;
@@ -16,7 +22,14 @@ public class Test {
 			}
 		}
 		System.out.println("insertAt 	successful");
+		
+		if(Show_Details) {
+			System.out.print("contains :");
+		}
 		for(int i = 0; i<200; i++) {
+			if(Show_Details) {
+				System.out.print(i+" at ");
+			}
 			if(!a.contains(i)) {
 				System.out.println("! Failure : contains unsuccessful");
 				return false;
@@ -25,11 +38,18 @@ public class Test {
 				System.out.println("! Failure : elementAt unsuccessful");
 				return false;
 			}
+			if(Show_Details) {
+				System.out.print(i+", ");
+			}
+		}
+		if(Show_Details) {
+			System.out.print("\n");
 		}
 		System.out.println("contains 	successful");
 		System.out.println("elementAt 	successful");
 		
 		Object[] o = new Object[200];
+		
 		for(int i = 0; i<200; i++) {
 			o[i] = a.removeAt(0);
 			if(a.elementAt(199-i)!=null) {
@@ -37,6 +57,14 @@ public class Test {
 				return false;
 			}
 		}
+		if(Show_Details) {
+			System.out.print("Objects removed : ");
+			for(int i = 0; i<200; i++) {
+				System.out.print(o[i]+", ");
+			}
+			System.out.print("\nTab size after remove : "+a.length()+"\n");
+		}
+		
 		for(int i = 0; i<200; i++) {
 			if(!(o[i].equals(i))) {
 				System.out.println("! Failure : removeAt unsuccessful");
@@ -67,6 +95,15 @@ public class Test {
         	a.updateAt(199-i, i);
         }
         
+        if(Show_Details) {
+        	Iterator i = a.iterator();
+			System.out.print("After update : ");
+			while(i.hasNext()) {
+				System.out.print(i.next()+", ");
+			}
+			System.out.print("\n");
+		}
+        
         index = 199;
         while (iterator.hasNext()) {
             if (!iterator.next().equals(index)) {
@@ -88,7 +125,7 @@ public class Test {
             }
             index++;
         }
-        System.out.println("remove	successful");
+        System.out.println("remove		successful");
 		
         
         for(int i = 0; i < 199; i++) {

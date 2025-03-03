@@ -1,5 +1,6 @@
 package oop.collections.tests;
 
+import collections.HashTable;
 import oop.utils.collections.ArrayList;
 import oop.utils.collections.LinkedList;
 
@@ -8,9 +9,27 @@ public class AllTests {
 	public static void main(String args[]) {
 		
 		boolean success = true;
+		boolean Show_Details = false;
+		
+		System.out.print("\n");
+		for(int i = 0; i<100; i++) {
+			System.out.print("\\");
+		}
+		System.out.print("\n");
+		if(Show_Details) {
+			System.out.println("Détails activés\nPour désactiver, changez la variable Show_Details dans tests/AllTests");
+		}
+		else {
+			System.out.println("Détails désactivés\n Pour activer, changez la variable Show_Details dans tests/AllTests");
+		}
+		for(int i = 0; i<100; i++) {
+			System.out.print("\\");
+		}
+		System.out.print("\n");
 		
 		
-		Test test = new Test();
+		Test test = new Test(Show_Details);
+		TestIMap testImap = new TestIMap(Show_Details);
 		
 		boolean t1 = test.run(new ArrayList());
 		System.out.println("\nTest 1 successful: "+t1+"\n");
@@ -21,6 +40,12 @@ public class AllTests {
 		boolean t2 = test.run(new LinkedList());
 		System.out.println("\nTest 2 successful: "+t2+"\n");
 		if(!t2) {
+			success = false;
+		}
+		
+		boolean t3 = testImap.run(new HashTable());
+		System.out.println("\nTest 3 successful: "+t3+"\n");
+		if(!t3) {
 			success = false;
 		}
 		
