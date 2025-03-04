@@ -3,13 +3,14 @@ package oop.collections.tests;
 import collections.HashTable;
 import oop.utils.collections.ArrayList;
 import oop.utils.collections.LinkedList;
+import oop.utils.contacts.Contacts;
 
 public class AllTests {
 	
 	public static void main(String args[]) {
 		
 		boolean success = true;
-		boolean Show_Details = true;
+		boolean Show_Details = false;
 		
 		System.out.print("\n");
 		for(int i = 0; i<100; i++) {
@@ -30,6 +31,7 @@ public class AllTests {
 		
 		Test test = new Test(Show_Details);
 		TestIMap testImap = new TestIMap(Show_Details);
+		TestContact testContact = new TestContact(Show_Details);
 		
 		boolean t1 = test.run(new ArrayList());
 		System.out.println("\nTest 1 successful: "+t1+"\n");
@@ -46,6 +48,12 @@ public class AllTests {
 		boolean t3 = testImap.run(new HashTable());
 		System.out.println("\nTest 3 successful: "+t3+"\n");
 		if(!t3) {
+			success = false;
+		}
+		
+		boolean t4 = testContact.run(new Contacts());
+		System.out.println("\nTest 4 successful: "+t4+"\n");
+		if(!t4) {
 			success = false;
 		}
 		

@@ -109,7 +109,7 @@ public class Shell implements Parser.Listener {
   public void remove(IList fields) {
     String p = getValue(fields, "phone");
     if (p != null) {
-      IPhoneNumber phone = parsePhone("phone");
+      IPhoneNumber phone = parsePhone(p);//remplacer pas p ?
       IContact c = m_contacts.get(phone);
       if (c != null)
         m_contacts.remove(c);
