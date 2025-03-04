@@ -80,6 +80,9 @@ public class HashTable implements IMap{
 			return null;
 		}*/
 		int hashCode = key.hashCode();
+		if(hashCode<0) {
+			hashCode = -hashCode;
+		}
 		LinkedList bucket = BucketList[hashCode%10];
 		if(bucket == null) {
 			return null;
@@ -98,6 +101,9 @@ public class HashTable implements IMap{
 	@Override
 	public Object put(Object key, Object value) {
 		int hashCode = key.hashCode();
+		if(hashCode<0) {
+			hashCode = -hashCode;
+		}
 		if(BucketList[hashCode%10]==null) {
 			BucketList[hashCode%10] = new LinkedList();
 		}
@@ -129,6 +135,9 @@ public class HashTable implements IMap{
 	public boolean contains(Object key) {
 		Pair pair = new Pair(key, get(key));
 		int hashCode = key.hashCode();
+		if(hashCode<0) {
+			hashCode = -hashCode;
+		}
 		LinkedList bucket = BucketList[hashCode%10];
 		if(bucket == null) {
 			return false;
@@ -183,8 +192,12 @@ public class HashTable implements IMap{
 		
 		@Override
 	    public boolean equals(Object obj) {
-	        if (this == obj) return true;
-	        if (obj == null || getClass() != obj.getClass()) return false;
+	        if (this == obj) {
+	        	return true;
+	        }
+	        if (obj == null || getClass() != obj.getClass()) {
+	        	return false;
+	        }
 	        Pair pair = (Pair) obj;
 	        return key.equals(pair.key) && value.equals(pair.value);
 	    }
