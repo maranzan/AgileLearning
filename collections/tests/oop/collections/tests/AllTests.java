@@ -9,7 +9,7 @@ public class AllTests {
 	public static void main(String args[]) {
 		
 		boolean success = true;
-		boolean Show_Details = false;
+		boolean Show_Details = true;
 		
 		System.out.print("\n");
 		for(int i = 0; i<100; i++) {
