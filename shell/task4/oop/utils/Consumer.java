@@ -10,6 +10,7 @@ public class Consumer {
 	ConsumerListener l = new ConsumerListener();
 	public byte[] consumedData;
 	int index = 0;
+	boolean l_set = false;
 	InputStream is;
 	
 	public Consumer(InputStream is, int n) {
@@ -28,7 +29,10 @@ public class Consumer {
 			System.out.println("Byte consumed : "+index);
 			index++;	
 		}
-		is.set(l);
+		if(!l_set) {
+			is.set(l);
+			l_set = true;
+		}
 	}
 	
 	public boolean finished() {

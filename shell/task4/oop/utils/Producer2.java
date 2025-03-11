@@ -20,10 +20,6 @@ public class Producer2 {
 	public void write() {
 		while(bos.available() && !finished()) {
 			bos.write(producedData[index]);
-			if(index == 98) {
-				int i = 0;
-				i++;
-			}
 			System.out.println("Byte produced : "+index);
 			index++;	
 		}

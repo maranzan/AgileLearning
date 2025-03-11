@@ -125,7 +125,7 @@ public class Test {
             }
             index++;
         }
-        System.out.println("remove		successful");
+        System.out.println("remove	successful");
 		
         
         for(int i = 0; i < 199; i++) {

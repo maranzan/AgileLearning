@@ -39,7 +39,7 @@ public class TestIMap {
 				}
 			}
 
-		System.out.println("contains	successful");
+		System.out.println("contains		successful");
 		
 		if(Show_Details) {
 			System.out.print("get : (key->value)\n");
@@ -50,7 +50,7 @@ public class TestIMap {
 			
 		}
 		
-		System.out.println("get		successful");
+		System.out.println("get			successful");
 		
 		for(int i = 0; i < 100; i++) {
 			imap.put(i, i);
@@ -65,7 +65,7 @@ public class TestIMap {
 				return false;
 			}
 		}
-		System.out.println("put		successful");
+		System.out.println("put			successful");
 		
 		for(int i = 0; i < 100; i++) {
 			imap.put(i, 99-i);
@@ -131,7 +131,7 @@ public class TestIMap {
 			System.out.print("\n");
 		}
 		
-		System.out.println("keysToArray	successful");
+		System.out.println("keysToArray		successful");
 		
 		ob = new Object[100];
 		imap.valuesToArray(ob);

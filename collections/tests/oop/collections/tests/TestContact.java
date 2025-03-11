@@ -53,8 +53,8 @@ public class TestContact {
 			}
 		}
 		}
-		System.out.println("add		successful");
-		System.out.println("get		successful");
+		System.out.println("add			successful");
+		System.out.println("get			successful");
 		
 		for(int i = 0; i < contacts.length;i++) {
 			if(Show_Details) {

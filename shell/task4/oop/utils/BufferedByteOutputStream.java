@@ -19,7 +19,6 @@ package oop.utils;
 
 import oop.streams.OutputStream;
 import oop.streams.Stream;
-import oop.streams.Stream.Listener;
 
 /*
  * An instance of this class wraps an output stream

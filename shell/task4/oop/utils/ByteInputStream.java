@@ -18,8 +18,6 @@
 package oop.utils;
 
 import oop.streams.InputStream;
-import oop.streams.OutputStream;
-import oop.streams.Stream.Listener;
 
 public class ByteInputStream extends ByteStream implements InputStream {
 	ByteOutputStream os;

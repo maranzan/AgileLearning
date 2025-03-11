@@ -18,7 +18,6 @@
 package oop.utils;
 
 import oop.streams.Stream;
-import oop.tasks.Task;
 
 public abstract class ByteStream implements Stream {
   protected ByteRing m_ring;

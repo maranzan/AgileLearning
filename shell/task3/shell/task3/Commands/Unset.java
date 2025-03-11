@@ -1,7 +1,5 @@
 package shell.task3.Commands;
 
-import java.util.Map;
-import java.util.Set;
 
 import oop.shell.IShell;
 import oop.shell.ITerminal;

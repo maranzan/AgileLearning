@@ -13,6 +13,7 @@ public class ByteStreamTest0 {
 	static Consumer cons = new Consumer(is, numBytes);
 	static Producer prod = new Producer(os, numBytes);
 	
+	
 	public static void main(String[] args) {
 		// Vérification des données
 		prod.write();

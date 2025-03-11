@@ -60,14 +60,13 @@ public class Text {
 		g.setColor(textColor);
 		
 		for (int i = 0; i < text.length; i++) {
-			g.drawString(getLine(i).toString(), font.getWidth("$ "), font.getHeight() * (i+1-P_offset));
+			g.drawString(getLine(i).toString(), 0, font.getHeight() * (i+1-P_offset));
 		}
 	}
 	
-	public void setOffset(int p) {
-		this.P_offset = p;
+	public void set(int P_offset) {
+		this.P_offset = P_offset;
 	}
-	
 	
 	
 	
@@ -83,7 +82,7 @@ public class Text {
 		
 		boolean toLong = true;
 		while(toLong) {
-			if(font.getWidth(getLine(row)+font.getWidth("$ "))>canvas.getWidth()) {
+			if(font.getWidth(getLine(row))>canvas.getWidth()) {
 				text[row+1].insert(0,text[row].charAt(text[row].length()-1));
 				text[row].deleteCharAt(text[row].length()-1);
 				}

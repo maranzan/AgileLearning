@@ -26,7 +26,7 @@ public final class Task extends oop.tasks.Task {
   /*
    * Construct a new task, with the given name.
    */
-  private Task(String name) {
+  public Task(String name) {
     m_name = name;
     m_pump = EventPump.self();
   }
@@ -100,8 +100,6 @@ public final class Task extends oop.tasks.Task {
   private Task m_ltask;
 
   private Throwable m_th;
-  
-  static boolean CatchAll=true;
 
   Task(EventPump pump) {
     m_name = "root";
@@ -156,11 +154,7 @@ public final class Task extends oop.tasks.Task {
           _task(Task.this);
           m_react.run();
         } catch (Throwable th) {
-          if (CatchAll) {
-            th.printStackTrace(System.err);
-            failed(th);
-          } else 
-            throw th;
+          failed(th);
         }
         _task(null);
       }
