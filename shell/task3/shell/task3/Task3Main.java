@@ -21,8 +21,6 @@ import java.awt.Dimension;
 
 import oop.graphics.Canvas;
 import oop.runtime.EventPump;
-import oop.shell.IShell;
-import oop.shell.ITerminal;
 import oop.tasks.Task;
 import oop.term.Terminal;
 import oop.utils.Shell;

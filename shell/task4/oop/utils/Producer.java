@@ -10,6 +10,7 @@ public class Producer {
 	ProducerListener l = new ProducerListener();
 	public byte[] producedData;
 	int index = 0;
+	boolean l_set = false;
 	OutputStream os;
 	
 	public Producer(OutputStream os, int n) {
@@ -27,7 +28,11 @@ public class Producer {
 			System.out.println("Byte produced : "+index);
 			index++;	
 		}
-		os.set(l);
+		if(!l_set) {
+			os.set(l);
+			l_set = true;
+		}
+		
 		
 	}
 	

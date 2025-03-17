@@ -122,16 +122,9 @@ public class Terminal implements ITerminal {
 	g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 	g.setFont(font);
 	
-	text.setOffset(P_offset);
 	text.paint();
-	for(int i = 0; i<canvas.getHeight(); i++) {
-		if(isInput[i]) {
-			g.setColor(textColor);
-			g.drawString("$ ", 0, font.getHeight()*(i+1-P_offset));
-		}
-	}
 	
-	cursor.setOffset(P_offset);
+	text.set(P_offset);
 	cursor.setText(text);
 	cursor.setGraphics(g);
 	cursor.setColor(textColor, BackgroundColor);

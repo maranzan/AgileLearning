@@ -21,8 +21,6 @@ import oop.graphics.Canvas;
 import oop.graphics.Graphics;
 import oop.runtime.EventPump;
 import oop.term.Terminal;
-import shell.task2.KeyListener;
-import shell.task2.MouseListener;
 
 public class PaintListener implements Canvas.PaintListener {
 	

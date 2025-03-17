@@ -20,7 +20,6 @@ package shell.task3;
 import oop.graphics.Canvas;
 import oop.shell.IShell;
 import oop.shell.ITerminal;
-import oop.streams.VirtualKeyCodes;
 
 public class KeyListener implements Canvas.KeyListener {
 

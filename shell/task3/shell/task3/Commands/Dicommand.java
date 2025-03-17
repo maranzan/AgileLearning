@@ -3,7 +3,6 @@ package shell.task3.Commands;
 import java.util.HashMap;
 import java.util.Map;
 
-import oop.utils.Environment;
 import oop.utils.Shell;
 
 public class Dicommand {

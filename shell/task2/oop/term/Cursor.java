@@ -65,14 +65,14 @@ public class Cursor {
 			
 			//si le curseur est en bout de ligne
 			if (s.length() <= CordX) {
-				g.fillRect(font.getWidth(s+"$ "), (CordY-P_offset) * font.getHeight(), font.getWidth('F'), font.getHeight());
+				g.fillRect(font.getWidth(s), (CordY) * font.getHeight(), font.getWidth('F'), font.getHeight());
 			}
 			else {
-				g.fillRect(cursor_pos_pix(text.getLine(CordY))+font.getWidth("$ "), (CordY-P_offset) * font.getHeight(), font.getWidth(s.charAt(CordX)), font.getHeight());
+				g.fillRect(cursor_pos_pix(text.getLine(CordY)), (CordY-P_offset) * font.getHeight(), font.getWidth(s.charAt(CordX)), font.getHeight());
 				g.setColor(BackgroundColor);
 				StringBuilder c = new StringBuilder(1);
 				c.append(s.charAt(CordX));
-				g.drawString(c.toString(), cursor_pos_pix(text.getLine(CordY))+font.getWidth("$ "),(CordY+1-P_offset) * font.getHeight());
+				g.drawString(c.toString(), cursor_pos_pix(text.getLine(CordY)),(CordY+1-P_offset) * font.getHeight());
 				
 			}
 		}
@@ -88,9 +88,6 @@ public class Cursor {
 		this.text = t;
 	}
 	
-	public void setOffset(int p) {
-		this.P_offset = p;
-	}
 	
 	public void setCanvas(Canvas canvas) {
 		this.canvas = canvas;
@@ -112,7 +109,7 @@ public class Cursor {
 	}
 	
 	public void Goto_pix(int x, int y) {
-		CordY = y/font.getHeight()+P_offset;
+		CordY = y/font.getHeight();
 		CordX = 0;
 		String s = text.getLine(CordY);
 		

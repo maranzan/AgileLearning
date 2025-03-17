@@ -21,8 +21,7 @@ import oop.shell.IRegistry;
 import oop.shell.IShell;
 import oop.shell.ITerminal;
 import oop.streams.VirtualKeyCodes;
-import shell.task2.KeyListener;
-import shell.task2.MouseListener;
+import oop.tasks.Task;
 import shell.task3.Commands.*;
 
 public class Shell implements IShell {
@@ -45,16 +44,22 @@ public class Shell implements IShell {
 	public Shell(ITerminal term, int capacity) {
 		m_history = new String[capacity];
 		m_term = term;
-
+		Task task3 = Task.task();
+		task3.post(new Runnable() {
+		    public void run() { 
+		    	typed('$');
+				typed(' ');
+		    }
+		  }, 10);
 	}
 
 	@Override
 	public void pressed(int keyCode, char keyChar) {
 		switch (keyCode) {
 		case VirtualKeyCodes.VK_BACK_SPACE:
-			if (upAble > 0 || PosX > 0) {
+			if (upAble > 0 || PosX > 2) {
 				m_term.backspace();
-				if (PosX > 0) {
+				if (PosX > 2) {
 					line.deleteCharAt(PosX - 1);
 					PosX = m_term.column();
 
@@ -78,7 +83,9 @@ public class Shell implements IShell {
 			for (int i = m_history.length - 1; i > 0; i--) {
 				m_history[i] = m_history[i - 1];
 			}
-			m_history[0] = line.toString();
+			StringBuilder lineTemp = line;
+			lineTemp.delete(0, 2);
+			m_history[0] = lineTemp.toString();
 			line = new StringBuilder();
 			executeCmd(m_history[0]);
 			env = dicommand.set_name.getE();
@@ -87,12 +94,16 @@ public class Shell implements IShell {
 			PosX = m_term.column();
 			PosY = m_term.row();
 			upAble = 0;
+			typed('$');
+			typed(' ');
 			break;
 		case VirtualKeyCodes.VK_DOWN:
 			char[] cha;
 			if (uped > 0) {
 				uped--;
 				m_term.down();
+				typed('$');
+				typed(' ');
 				PosX = m_term.column();
 				PosY = m_term.row();
 			}
@@ -109,7 +120,10 @@ public class Shell implements IShell {
 					cha = new char[0];
 				}
 				
-				
+				m_term.insert('$');
+				line.append('$');
+				m_term.insert(' ');
+				line.append(' ');
 				for(int i = 0; i<cha.length; i++) {
 					m_term.insert(cha[i]);
 					line.append(cha[i]);
@@ -120,6 +134,10 @@ public class Shell implements IShell {
 				PosX = m_term.column();
 				line.delete(0, line.length());
 				cha = new char[0];
+				m_term.insert('$');
+				line.append('$');
+				m_term.insert(' ');
+				line.append(' ');
 				for(int i = 0; i<cha.length; i++) {
 					m_term.insert(cha[i]);
 					line.append(cha[i]);
@@ -139,6 +157,10 @@ public class Shell implements IShell {
 				line.delete(0, line.length());
 				cha = m_history[hist_pos].toCharArray();
 				hist_pos++;
+				m_term.insert('$');
+				line.append('$');
+				m_term.insert(' ');
+				line.append(' ');
 				for(int i = 0; i<cha.length; i++) {
 					m_term.insert(cha[i]);
 					line.append(cha[i]);
@@ -167,8 +189,8 @@ public class Shell implements IShell {
 			}
 			break;
 		case VirtualKeyCodes.VK_HOME:
-			m_term.setCursor(PosY, 0);
-			PosX = m_term.column();
+			m_term.setCursor(PosY, 2);
+			PosX = 0;
 			PosY = m_term.row();
 			break;
 			
