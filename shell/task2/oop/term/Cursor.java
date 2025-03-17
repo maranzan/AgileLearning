@@ -65,7 +65,7 @@ public class Cursor {
 			
 			//si le curseur est en bout de ligne
 			if (s.length() <= CordX) {
-				g.fillRect(font.getWidth(s), (CordY) * font.getHeight(), font.getWidth('F'), font.getHeight());
+				g.fillRect(font.getWidth(s), (CordY-P_offset) * font.getHeight(), font.getWidth('F'), font.getHeight());
 			}
 			else {
 				g.fillRect(cursor_pos_pix(text.getLine(CordY)), (CordY-P_offset) * font.getHeight(), font.getWidth(s.charAt(CordX)), font.getHeight());
@@ -78,6 +78,9 @@ public class Cursor {
 		}
 	}
 	
+	public void setOffset(int o) {
+		P_offset = o;
+	}
 	
 	public void setGraphics(Graphics g) {
 		this.g = g;

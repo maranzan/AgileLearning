@@ -5,7 +5,7 @@ import oop.shell.ITerminal;
 
 public class Unknown implements ICommands{
 	public void execute(IShell s, ITerminal t, String[] Args) {
-		t.insert('<');
+		t.down();
 		t.insert('-');
 		t.insert('c');
 		t.insert('o');

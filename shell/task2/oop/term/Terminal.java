@@ -112,6 +112,7 @@ public class Terminal implements ITerminal {
 	  
 	this.g = g;
 	cursor.setGraphics(g);
+	cursor.setOffset(P_offset);
 	text.setGraphics(g);
 	
 	font = g.getFont(fontName, Font.PLAIN, fontSize);
