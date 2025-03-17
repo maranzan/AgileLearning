@@ -37,8 +37,8 @@
   			  add a tag like this:
   			  	<src path="task1"/>
 			-->		
-			<src path="given/_given"/>
-			<src path="given/given"/>
+			<src path="_given"/>
+			<src path="given"/>
 			<src path="task1"/>
 			<src path="task2"/>
 			<src path="task3"/>
@@ -53,5 +53,19 @@
 	<target name="clean">
 		<delete dir="${bin.dir}" />
 	</target>
+	
+	<target name="tests">
+		        <java classname = "oop.utils.ByteStreamTest0"
+		            fork="true"  
+		            failonerror="true">  
+		            <classpath path="bin"></classpath>  
+		        </java> 
+		<java classname = "oop.utils.ByteStreamTest2"
+				            fork="true"  
+				            failonerror="true">  
+				            <classpath path="bin"></classpath>  
+				        </java>  
+			</target>
+
 
 </project>
