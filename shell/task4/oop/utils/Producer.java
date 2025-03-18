@@ -25,17 +25,19 @@ public class Producer {
     }
 
     public void write() {
+    	try {
+            Thread.sleep(delay);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Producer was interrupted");
+        }
         while (os.available() && !finished()) {
+        	System.out.println("Byte produced : " + index);
             os.write(producedData[index]);
-            System.out.println("Byte produced : " + index);
+            
             index++;
 
-            try {
-                Thread.sleep(delay);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                System.err.println("Producer was interrupted");
-            }
+            
         }
         if (!l_set) {
             os.set(l);
