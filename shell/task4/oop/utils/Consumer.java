@@ -26,6 +26,12 @@ public class Consumer {
 	}
 	
 	public void read() {
+		try {
+            Thread.sleep(delay);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Producer was interrupted");
+        }
 		while(is.available() && !finished()) {
 			consumedData[index] = is.read();
 			System.out.println("Byte consumed : "+index);
@@ -35,12 +41,7 @@ public class Consumer {
 			is.set(l);
 			l_set = true;
 		}
-		try {
-            Thread.sleep(delay);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.err.println("Producer was interrupted");
-        }
+		
 	}
 	
 	public boolean finished() {
