@@ -7,13 +7,15 @@ import oop.streams.Stream.Listener;
 public class Consumer {
 	
 	static int numBytes;
+	int delay;
 	ConsumerListener l = new ConsumerListener();
 	public byte[] consumedData;
 	int index = 0;
 	boolean l_set = false;
 	InputStream is;
 	
-	public Consumer(InputStream is, int n) {
+	public Consumer(InputStream is, int n, int delay) {
+		this.delay = delay;
 		is.set(l);
 		this.is = is;
 		numBytes = n;
@@ -33,6 +35,12 @@ public class Consumer {
 			is.set(l);
 			l_set = true;
 		}
+		try {
+            Thread.sleep(delay);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Producer was interrupted");
+        }
 	}
 	
 	public boolean finished() {

@@ -4,14 +4,16 @@ package oop.utils;
 public class ByteStreamTest0 {
 	static int bufferCapacity = 10;
 	static int numBytes = 100;
+	static int delay1 = 10;
+	static int delay2 = 20;
 	
 	static byte[] consumedData = new byte[numBytes];
 
 	static ByteOutputStream os = new ByteOutputStream(bufferCapacity);
 	static ByteInputStream is = new ByteInputStream(os);
 	
-	static Consumer cons = new Consumer(is, numBytes);
-	static Producer prod = new Producer(os, numBytes);
+	static Consumer cons = new Consumer(is, numBytes, 10);
+	static Producer prod = new Producer(os, numBytes, 10);
 	
 	
 	public static void main(String[] args) {
