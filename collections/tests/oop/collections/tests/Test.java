@@ -2,7 +2,6 @@ package oop.collections.tests;
 
 import oop.collections.ICollection.Iterator;
 import oop.collections.IList;
-
 public class Test {
 	
 	boolean Show_Details = false;
@@ -52,9 +51,15 @@ public class Test {
 		
 		for(int i = 0; i<200; i++) {
 			o[i] = a.removeAt(0);
-			if(a.elementAt(199-i)!=null) {
-				System.out.println("! Failure : removeAt unsuccessful");
-				return false;
+			try {
+				if(a.elementAt(199-i)!=null) {
+					System.out.println("! Failure : removeAt unsuccessful");
+					return false;
+				}
+			} catch (IndexOutOfBoundsException e) {
+				if(Show_Details) {
+					System.out.println("Removing "+i);
+				}
 			}
 		}
 		if(Show_Details) {
@@ -64,7 +69,6 @@ public class Test {
 			}
 			System.out.print("\nTab size after remove : "+a.length()+"\n");
 		}
-		
 		for(int i = 0; i<200; i++) {
 			if(!(o[i].equals(i))) {
 				System.out.println("! Failure : removeAt unsuccessful");
@@ -142,6 +146,27 @@ public class Test {
             }
         }
         System.out.println("toArray 	successful");
+        
+        try {
+        	System.out.println("\nInvalid insertAt :");
+        	a.insertAt(300, "john");
+        } catch (IndexOutOfBoundsException e) {
+        	System.out.println("	Successfully failed");
+        }
+        try {
+        	System.out.println("Invalid elementAt :");
+        	a.elementAt(300);
+        } catch (IndexOutOfBoundsException e) {
+        	System.out.println("	Successfully failed");
+        }
+        try {
+        	System.out.println("Invalid removeAt :");
+        	a.removeAt(300);
+        } catch (IndexOutOfBoundsException e) {
+        	System.out.println("	Successfully failed");
+        }
+        
+        
 		return true;
 		
 	}

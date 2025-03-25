@@ -77,7 +77,7 @@ public class LinkedList implements IList {
     @Override
     public Object elementAt(int index) {
         if (index < 0 || index >= size) {
-            return null;
+            throw new IndexOutOfBoundsException();
         }
         Chunk current = head;
         for (int i = 0; i < index; i++) {
