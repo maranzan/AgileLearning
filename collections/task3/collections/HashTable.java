@@ -19,11 +19,11 @@ public class HashTable implements IMap{
 		BucketList = h.BucketList;
 	}
 	
-	public HashTable(LinkedList[] l){
+	public HashTable(LinkedList[] BucketList){
 		size = 0;
-		for(int i = 0; i < l.length; i++) {
-			BucketList[i] = l[i];
-			size += l[i].length();
+		for(int i = 0; i < BucketList.length; i++) {
+			this.BucketList[i] = BucketList[i];
+			size += BucketList[i].length();
 		}
 	}
 

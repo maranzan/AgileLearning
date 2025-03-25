@@ -62,5 +62,12 @@
 	            <classpath path="bin"></classpath>  
 	        </java>  
 		</target>
+	<target name="testsD">
+		        <java classname = "oop.collections.tests.AllTestsDetailled"
+		            fork="true"  
+		            failonerror="true">  
+		            <classpath path="bin"></classpath>  
+		        </java>  
+			</target>
 
 </project>
