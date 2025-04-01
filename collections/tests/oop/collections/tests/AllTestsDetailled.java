@@ -1,7 +1,7 @@
 package oop.collections.tests;
 
-import collections.HashTable;
 import oop.utils.collections.ArrayList;
+import oop.utils.collections.HashTable;
 import oop.utils.collections.LinkedList;
 import oop.utils.contacts.Contacts;
 

@@ -1,4 +1,4 @@
-package collections;
+package oop.utils.collections;
 
 import oop.collections.IMap;
 import oop.utils.collections.LinkedList;
@@ -76,6 +76,9 @@ public class HashTable implements IMap{
 
 	@Override
 	public Object get(Object key) {
+		if(key==null) {
+			return null;
+		}
 		/*if(!contains(key)) {
 			return null;
 		}*/
@@ -83,7 +86,7 @@ public class HashTable implements IMap{
 		if(hashCode<0) {
 			hashCode = -hashCode;
 		}
-		LinkedList bucket = BucketList[hashCode%10];
+		LinkedList bucket = BucketList[hashCode%BucketList.length];
 		if(bucket == null) {
 			return null;
 		}
@@ -100,14 +103,17 @@ public class HashTable implements IMap{
 
 	@Override
 	public Object put(Object key, Object value) {
+		if(key==null) {
+			return null;
+		}
 		int hashCode = key.hashCode();
 		if(hashCode<0) {
 			hashCode = -hashCode;
 		}
-		if(BucketList[hashCode%10]==null) {
-			BucketList[hashCode%10] = new LinkedList();
+		if(BucketList[hashCode%BucketList.length]==null) {
+			BucketList[hashCode%BucketList.length] = new LinkedList();
 		}
-		LinkedList bucket = BucketList[hashCode%10];
+		LinkedList bucket = BucketList[hashCode%BucketList.length];
 		Pair pair = new Pair(key, value);
 		if(contains(key)) {
 			Pair oldPair = new Pair(key, get(key));
@@ -123,8 +129,11 @@ public class HashTable implements IMap{
 
 	@Override
 	public Object remove(Object key) {
+		if(key==null) {
+			return null;
+		}
 		int hashCode = key.hashCode();
-		LinkedList bucket = BucketList[hashCode%10];
+		LinkedList bucket = BucketList[hashCode%BucketList.length];
 		Pair pair = new Pair(key, get(key));
 		bucket.remove(pair);
 		return pair.value;
@@ -133,12 +142,15 @@ public class HashTable implements IMap{
 
 	@Override
 	public boolean contains(Object key) {
+		if(key==null) {
+			return false;
+		}
 		Pair pair = new Pair(key, get(key));
 		int hashCode = key.hashCode();
 		if(hashCode<0) {
 			hashCode = -hashCode;
 		}
-		LinkedList bucket = BucketList[hashCode%10];
+		LinkedList bucket = BucketList[hashCode%BucketList.length];
 		if(bucket == null) {
 			return false;
 		}
@@ -181,9 +193,9 @@ public class HashTable implements IMap{
 		
 	}
 	
-	private class Pair{
-		Object key;
-		Object value;
+	public class Pair{
+		public Object key;
+		public Object value;
 		
 		public Pair(Object key, Object value) {
 			this.key = key;

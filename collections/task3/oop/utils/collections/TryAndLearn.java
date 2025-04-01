@@ -1,4 +1,4 @@
-package collections;
+package oop.utils.collections;
 
 public class TryAndLearn {
 	static void test(String prefix, Object o1, Object o2) {
