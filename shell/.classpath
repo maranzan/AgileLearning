@@ -6,6 +6,8 @@
 	<classpathentry kind="src" path="task4"/>
 	<classpathentry kind="src" path="_given"/>
 	<classpathentry kind="src" path="given"/>
+	<classpathentry kind="src" path="givenx"/>
+	<classpathentry kind="src" path="task5"/>
 	<classpathentry exported="true" kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11">
 		<attributes>
 			<attribute name="module" value="true"/>

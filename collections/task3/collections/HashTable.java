@@ -1,6 +1,7 @@
 package collections;
 
 import oop.collections.IMap;
+
 import oop.utils.collections.LinkedList;
 
 public class HashTable implements IMap{
