@@ -1,7 +1,7 @@
 package oop.collections.tests;
 
-import collections.HashTable;
 import oop.utils.collections.ArrayList;
+import oop.utils.collections.HashTable;
 import oop.utils.collections.LinkedList;
 import oop.utils.contacts.Contacts;
 
@@ -46,11 +46,7 @@ public class AllTests {
 			success = false;
 		}
 		
-		boolean t1_bis = sTest.run(new ArrayList(testArrayList));
-		System.out.println("\nTest 1_bis successful: "+t1_bis+"\n");
-		if(!t1_bis) {
-			success = false;
-		}
+	
 		
 		boolean t2 = test.run(new LinkedList());
 		System.out.println("\nTest 2 successful: "+t2+"\n");

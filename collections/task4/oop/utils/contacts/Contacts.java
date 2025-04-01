@@ -1,9 +1,9 @@
 package oop.utils.contacts;
 
-import collections.HashTable;
 import oop.collections.ICollection.Iterator;
 import oop.collections.IList;
 import oop.contacts.IContacts;
+import oop.utils.collections.HashTable;
 import oop.utils.collections.LinkedList;
 
 public class Contacts implements IContacts {
