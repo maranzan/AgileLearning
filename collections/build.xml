@@ -44,6 +44,8 @@
 			<src path="tests"/>
 			<src path="given"/>
 			<src path="contacts"/>
+			<src path="tests.Johann"/>
+			<src path="tests Yaya"/>
 			<classpath refid="jars.classpath" />
 		</javac>
 	</target>
