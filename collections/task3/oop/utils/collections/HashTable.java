@@ -81,11 +81,7 @@ public class HashTable implements IMap{
 		/*if(!contains(key)) {
 			return null;
 		}*/
-		int hashCode = key.hashCode();
-		if(hashCode<0) {
-			hashCode = -hashCode;
-		}
-		LinkedList bucket = BucketList[hashCode%BucketList.length];
+		LinkedList bucket = BucketList[code(key)];
 		if(bucket == null) {
 			return null;
 		}
@@ -105,14 +101,10 @@ public class HashTable implements IMap{
 		if(key==null) {
 			return null;
 		}
-		int hashCode = key.hashCode();
-		if(hashCode<0) {
-			hashCode = -hashCode;
+		if(BucketList[code(key)]==null) {
+			BucketList[code(key)] = new LinkedList();
 		}
-		if(BucketList[hashCode%BucketList.length]==null) {
-			BucketList[hashCode%BucketList.length] = new LinkedList();
-		}
-		LinkedList bucket = BucketList[hashCode%BucketList.length];
+		LinkedList bucket = BucketList[code(key)];
 		Pair pair = new Pair(key, value);
 		if(contains(key)) {
 			Pair oldPair = new Pair(key, get(key));
@@ -131,9 +123,11 @@ public class HashTable implements IMap{
 		if(key==null) {
 			return null;
 		}
-		int hashCode = key.hashCode();
-		LinkedList bucket = BucketList[hashCode%BucketList.length];
+		LinkedList bucket = BucketList[code(key)];
 		Pair pair = new Pair(key, get(key));
+		if(bucket == null) {
+			return null;
+		}
 		bucket.remove(pair);
 		return pair.value;
 	}
@@ -145,11 +139,7 @@ public class HashTable implements IMap{
 			return false;
 		}
 		Pair pair = new Pair(key, get(key));
-		int hashCode = key.hashCode();
-		if(hashCode<0) {
-			hashCode = -hashCode;
-		}
-		LinkedList bucket = BucketList[hashCode%BucketList.length];
+		LinkedList bucket = BucketList[code(key)];
 		if(bucket == null) {
 			return false;
 		}
@@ -169,6 +159,14 @@ public class HashTable implements IMap{
 			elems[i] = k.next();
 			i++;
 		}
+	}
+	
+	public int code(Object o) {
+		int x = o.hashCode()%BucketList.length;
+		if(x<0) {
+			return -x;
+		}
+		return x;
 	}
 
 

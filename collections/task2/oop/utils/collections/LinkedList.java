@@ -102,9 +102,16 @@ public class LinkedList implements IList {
 
     @Override
     public void insertAt(int index, Object elem) {
-        if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException();
+        if (index < 0) {
+            throw new IndexOutOfBoundsException("Index cannot be negative: " + index);
         }
+
+        if (index > size) {
+            for (int i = size; i < index; i++) {
+                insertAt(i, null);
+            }
+        }
+
         if (index == 0) {
             Chunk newChunk = new Chunk(elem);
             newChunk.next = head;
