@@ -23,13 +23,13 @@ public class Name implements IName {
         if (o == null || getClass() != o.getClass()) {
         	return false;
         }
-        Name name = (Name) o;
+        IName name = (IName) o;
         return (name.last().equals(lastName) && name.first().equals(firstName));
 	}
 
 	@Override
 	public String value() {
-		return lastName+firstName;
+		return lastName+firstName; //
 	}
 
 	@Override

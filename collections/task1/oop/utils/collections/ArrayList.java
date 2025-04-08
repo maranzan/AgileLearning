@@ -71,7 +71,7 @@ public class ArrayList implements IList {
         	insertAt(size, null);
         }
     
-        if (size == capacity) {
+        if (size >= capacity) {
             capacity += defaultSize;
             Object[] newList = new Object[capacity];
             System.arraycopy(list, 0, newList, 0, size);

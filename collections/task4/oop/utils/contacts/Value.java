@@ -16,7 +16,10 @@ public class Value implements IValue {
 
 	@Override
 	public boolean equals(IValue o) {
-		return o == this;
+		if(o==null) {
+			return false;
+		}
+		return o.value().equals(value);
 
 	}
 

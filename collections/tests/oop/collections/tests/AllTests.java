@@ -46,7 +46,11 @@ public class AllTests {
 			success = false;
 		}
 		
-	
+		boolean t1_bis = sTest.run(new LinkedList(testArrayList));
+		System.out.println("\nTest 1_bis successful: "+t1_bis+"\n");
+		if(!t1_bis) {
+			success = false;
+		}
 		
 		boolean t2 = test.run(new LinkedList());
 		System.out.println("\nTest 2 successful: "+t2+"\n");

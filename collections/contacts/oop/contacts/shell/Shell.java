@@ -205,7 +205,6 @@ public class Shell implements Parser.Listener {
 
   private IPhoneNumber parsePhone(String s) {
     int country = 0;
-    StringBuffer number = new StringBuffer();
     s = s.trim();
     if (s.startsWith("(")) {
       int i = s.indexOf(')');
