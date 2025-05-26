@@ -79,8 +79,6 @@ public class View {
 	  Player p = m_model.player();
 	  
 	  Polygon triangle = new Polygon();
-	  
-	  int offset = cellsize/8;
 
       int x1 = 0, y1 = -cellsize/3;
       int x2 = -cellsize/3, y2 = cellsize/3;

@@ -47,11 +47,11 @@ public class Model {
 	    	tempc = normalize(tempc,ncols());
 	    }
 	    else {
-	    	if(ncols()<tempc) {
-	    		tempc = ncols();
+	    	if(ncols()<=tempc) {
+	    		tempc = ncols()-1;
 	    	}
-	    	if(nrows()<tempr) {
-	    		tempr = nrows();
+	    	if(nrows()<=tempr) {
+	    		tempr = nrows()-1;
 	    	}
 	    	if(0>tempc) {
 	    		tempc = 0;

@@ -23,7 +23,7 @@ public class Painter implements Runnable {
 	public void run() {
 		m_canvas.repaint();
 		Task task = Task.task();
-		task.post(this,33);
+		task.post(this,5);
 
 	}
 
