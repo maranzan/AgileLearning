@@ -15,14 +15,21 @@ public abstract class Entity {
   
   // Normalize an angle back to the range [0:360[
   private int normalize(int angle) {
-    throw new RuntimeException("NYI");
+   while(angle>=360) {
+	   angle-=360;
+   }
+   while(angle<0) {
+	   angle+=360;
+   }
+   return angle;
   }
 
   /*
    * Rotate the entity by the given angle
    */
   public void rotate(int theta) {
-    throw new RuntimeException("NYI");
+    m_orientation += theta;
+    m_orientation = normalize(m_orientation);
   }
 
   /*
@@ -30,7 +37,8 @@ public abstract class Entity {
    * match the given angle
    */
   public void face(int theta) {
-    throw new RuntimeException("NYI");
+    m_orientation = theta;
+    m_orientation = normalize(m_orientation);
   }
 
   public int orientation() {
@@ -50,7 +58,7 @@ public abstract class Entity {
    * count of rows and columns.
    */
   public void move(int nrows, int ncols) {
-    throw new RuntimeException("NYI");
+    m_model.move(this, nrows, ncols);
   }
   
 }

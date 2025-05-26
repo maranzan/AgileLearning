@@ -19,6 +19,8 @@ public class Model {
     m_nrows = nr;
     m_grid = new Entity[nr][nc];
     m_entities = new LinkedList<Entity>();
+    m_player = new Player(this,0,0,0);
+    addAt(m_player);
   }
 
   /* 
@@ -27,7 +29,7 @@ public class Model {
    * to this model.
    */
   void addAt(Entity e) {
-    throw new RuntimeException("NYI");
+    m_entities.add(e);
   }
 
   /*
@@ -36,18 +38,50 @@ public class Model {
    * to its current location.
    */
   void move(Entity e, int nrows, int ncols) {
-    throw new RuntimeException("NYI");
-  }
+	  int tempr = e.m_row + nrows;
+	  int tempc = e.m_col + ncols;
+	  
+	  
+	    if(config().tore) {
+	    	tempr = normalize(tempr,nrows());
+	    	tempc = normalize(tempc,ncols());
+	    }
+	    else {
+	    	if(ncols()<tempc) {
+	    		tempc = ncols();
+	    	}
+	    	if(nrows()<tempr) {
+	    		tempr = nrows();
+	    	}
+	    	if(0>tempc) {
+	    		tempc = 0;
+	    	}
+	    	if(0>tempr) {
+	    		tempr = 0;
+	    	}
+	    }
+	    if(m_grid[e.m_row][e.m_col] == null) {
+			  e.m_col = tempc;
+			  e.m_row = tempr;
+		  }
+	    
+	  }
 
   /* 
    * Normalize a number back to the range [0,lengh[
    */
   private int normalize(int n, int length) {
-    throw new RuntimeException("NYI");
+	  while(n>=length) {
+		   n-=length;
+	   }
+	   while(n<0) {
+		   n+=length;
+	   }
+	   return n;
   }
 
   public Entity entity(int r, int c) {
-    throw new RuntimeException("NYI");
+    return m_grid[r][c];
   }
 
   public Iterator<Entity> entities() {
