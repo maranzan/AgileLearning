@@ -88,7 +88,7 @@ public class Controller {
 			// that is, where the mouse is pointing at in the world.
 
 			// throw new RuntimeException("NYI");
-			m_view.mouse(px, py);
+			m_view.focus(px, py);
 		}
 
 		@Override

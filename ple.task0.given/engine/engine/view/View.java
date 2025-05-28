@@ -21,13 +21,10 @@ public class View {
     m_model = model;
   }
 
-  public void mouse(int px, int py) {
-    this.px = px;
-    this.py = py;
-  }
   
   public void focus(int px, int py) {
-	  //
+	  this.px = px;
+	  this.py = py;
   }
 
   public void paint(Canvas canvas, Graphics2D g) {
