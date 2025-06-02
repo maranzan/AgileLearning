@@ -8,11 +8,22 @@ public interface IView {
 
 	public void paint(Canvas canvas, Graphics2D g);
 	
-	public void zoom(int zoom);
+	//ajoute x et y aux coordonees de la view
+	public void move(double x, double y);
 	
-	public void moveO(int x, int y);
+	//ajoute x a la valeur du zoom si 1<zoom+x<5
+	//si zoom = 0 -> reset la view
+	public void zoom(double x);
 	
-	public void reset();
+	//donne le nombre de pixel pour representer un metre a l'ecran
+	public int pxPerMeter();
 	
-	void paint(Graphics2D g, int x, int y, float zoom);
+	//set la vitesse de la view
+	 public void speed(double d, double e);
+	
+	//donne l'orientation pour viser x;y
+	public double orientationTo(double ox, double oy,double x, double y);
+	public double orientationTo(double ox, double oy,int px, int py);
+	
+	
 }

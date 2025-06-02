@@ -2,8 +2,7 @@ package engine;
 
 import java.util.Iterator;
 
-import engine.model.Entity;
-import engine.model.Player;
+import engine.model.*;
 import engine.view.View;
 
 public interface IModel {
@@ -16,21 +15,25 @@ public interface IModel {
 	Iterator<Entity> entities();
 
 	Entity entity(int r, int c);
+	
+	void setView(View view);
 
 	public class Config {
 		public boolean tore;
+		public double gravity = 0;
 	}
 
 	Config config();
 
 	void config(Config c);
+
+	void mouse(int px, int py);
 	
-	public int pxPerMeter(int px);
+	int pxPerMeter();
 	
-	public void setPlayer(Player p);
-	public void setView(View v);
-	public void mouse(int x, int y);
-	public int mousex();
-	public int mousey();
+	public double orientationTo(Entity self,Entity target);
+	public double orientationTo(Entity self,double x, double y);
+	public double orientationToMouse(Entity self);
+
 	
 }

@@ -32,65 +32,35 @@ public class Controller0 extends Controller {
 	@Override
 	protected void pressed(Canvas canvas, int keyCode, char keyChar) {
 		switch (keyCode) {
-		case oop.graphics.VirtualKeyCodes.VK_LEFT:
-		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
-			if (m_shift) {
-				m_model.player().rotate(-90);
-				break;
-			}
-			left = -1;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
-		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
-			if (m_shift) {
-				m_model.player().rotate(90);
-				break;
-			}
-			right = 1;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_UP:
-		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
-			up = -1;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_DOWN:
-		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
-			down = +1;
-			break;
+			
 		case oop.graphics.VirtualKeyCodes.VK_T:
 			m_model.player().target(true);
 			break;
+			
 		case oop.graphics.VirtualKeyCodes.VK_SPACE:
 			m_model.player().shoot();
 			break;
 		}
-		m_model.player().speed(left + right, up + down);
-
+	}
+	
+	@Override
+	public void arrow(double x, double y) {
+		if(m_shift) {
+			m_model.player().rotate(x*90);
+		}
+		else {
+			m_model.player().speed(x, y);
+		}
+		
 	}
 
 	@Override
 	protected void released(Canvas canvas, int keyCode, char keyChar) {
 		switch (keyCode) {
-		case oop.graphics.VirtualKeyCodes.VK_LEFT:
-		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
-			left = 0;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
-		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
-			right = 0;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_UP:
-		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
-			up = 0;
-			break;
-		case oop.graphics.VirtualKeyCodes.VK_DOWN:
-		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
-			down = 0;
-			break;
 		case oop.graphics.VirtualKeyCodes.VK_T:
 			m_model.player().target(false);
 			break;
 		}
-		m_model.player().speed(left + right, up + down);
 
 	}
 
@@ -102,23 +72,38 @@ public class Controller0 extends Controller {
 
 	@Override
 	protected void pressed(Canvas canvas, int bno, int x, int y) {
-		// TODO Auto-generated method stub
+		switch (bno) {
+		case 1:
+			m_model.player().shoot();
+			break;
+		case 3:
+			m_model.player().target(true);
+			break;
+		}
 
 	}
 
 	@Override
 	protected void released(Canvas canvas, int bno, int x, int y) {
-		// TODO Auto-generated method stub
+		switch (bno) {
+		case 1:
+			//
+			break;
+		case 3:
+			m_model.player().target(false);
+			break;
+		}
 
 	}
 
 	@Override
 	protected void moved(Canvas canvas, int px, int py) {
-		m_view.focus(px, py);
 		m_model.mouse(px, py);
 		
 
 	}
+
+	
 
 	
 }

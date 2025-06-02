@@ -28,22 +28,28 @@ public class Game {
 
 		Config conf = new Config();
 		conf.tore = true;
+		conf.gravity = 0;
 
 		m_model = new Model(nrows, ncols);
 		m_model.config(conf); // configure before adding entities
 
-		
+		m_view = new View0Player(canvas, m_model);
 
-		m_view = new View0(canvas, m_model);
-		
-		new Player(m_model, 5, 5, 0, true);
-		new Plot(m_model, 100,100,0,false);
-		
-		
 		m_controller = new Controller0(canvas, m_model, m_view);
 
 		t = new Ticker(this);
-		ticks -= period;
+
+		new Player(m_model, 1, 1, 0);
+		for (int i = 0; i < m_model.ncols(); i++) {
+			new Plot(m_model, 0, i, 0);
+		}
+		for (int y=0;y<5;y++) {
+			for (int i = 0; i < m_model.ncols(); i++) {
+				new Plot(m_model, m_model.nrows()-y-1, i, 0);
+			}
+		
+		}
+
 	}
 
 	public void paint(Canvas canvas, Graphics2D g) {
@@ -51,26 +57,24 @@ public class Game {
 	}
 
 	int ms = 0;
-	
+
 	private Utils Ut = new Utils();
+
 	public void tick(int t) {
 		ms += t;
 		if (ms > period) {
-			Iterator i = m_model.entities();
-			while(i.hasNext()) {
-				Entity e = (Entity) i.next();
-				e.moveEntity(ms, 100);
-			}
-			
-			aim(Ut, m_model.player());
+			tickActions(ms);
 			ms = 0;
 		}
 	}
-	protected void aim(Utils Ut, Entity p) {
-		p = m_model.player();
-		int orientation = Ut.theta((float)(m_view.distXpx(m_model.mousex()) - (int)p.col()),
-				(float)(m_view.distYpx(m_model.mousey()) - (int)p.row()));
-		p.face(orientation);
+
+	private void tickActions(int ms) {
+		m_view.moveBySpeed(ms);
+		Iterator i = m_model.entities();
+		while (i.hasNext()) {
+			Entity e = (Entity) i.next();
+			e.tick(ms);
+		}
 	}
 
 }

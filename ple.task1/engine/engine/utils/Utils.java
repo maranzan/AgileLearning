@@ -2,7 +2,7 @@ package engine.utils;
 
 public class Utils {
 
-  public static int theta(float x, float y) {
+  public static double theta(float x, float y) {
     double mag = Math.sqrt(x * x + y * y);
     double dx = x / mag;
     double dy = y / mag;
@@ -30,7 +30,7 @@ public class Utils {
       else
         theta = 360.0 - theta;
     }
-    return (int) theta;
+    return theta;
   }
 
 }

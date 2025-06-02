@@ -7,7 +7,7 @@ import java.util.List;
 import engine.IModel;
 import engine.view.View;
 
-public class Model implements IModel{
+public class Model implements IModel {
 	private int m_ncols, m_nrows;
 	private Entity[][] m_grid;
 	private Player m_player;
@@ -16,14 +16,14 @@ public class Model implements IModel{
 	private Config m_conf;
 	private int mouseX;
 	private int mouseY;
+	protected boolean gravity = false;
+	public int cam = 0;
 
 	public Model(int nr, int nc) {
 		m_ncols = nc;
 		m_nrows = nr;
 		m_grid = new Entity[nr][nc];
 		m_entities = new LinkedList<Entity>();
-		//m_player = new Player(this, 0, 0, 0, true);
-		//addAt(m_player);
 	}
 
 	/*
@@ -34,10 +34,15 @@ public class Model implements IModel{
 		m_entities.add(e);
 	}
 	
+	/*protected void removeAt(Entity e) {
+		m_grid[e.m_row][e.m_col] = null;
+		m_entities.remove(e);
+	}*/
+
 	public void setPlayer(Player p) {
 		m_player = p;
 	}
-	
+
 	public void setView(View v) {
 		m_view = v;
 	}
@@ -47,19 +52,21 @@ public class Model implements IModel{
 	 * rows and columns to its current location.
 	 */
 	protected void move(Entity e, double nrows, double ncols) {
-		double tempr = e.m_row + nrows;
-		double tempc = e.m_col + ncols;
+		double vectX = nrows;
+		double vectY = ncols + (m_conf.gravity*e.gravity*(e.hangingTime/1000)*e.hangingTime/1000);
+		double tempc = e.posX + vectX;
+		double tempr = e.posY + vectY;
 
 		if (config().tore) {
-			tempr = normalize(tempr, nrows()*pxPerMeter(1));
-			tempc = normalize(tempc, ncols()*pxPerMeter(1));
-			
+			tempr = normalize(tempr, nrows());
+			tempc = normalize(tempc, ncols());
+
 		} else {
 			if (ncols() <= tempc) {
-				tempc = ncols() - 1;
+				tempc = ncols();
 			}
 			if (nrows() <= tempr) {
-				tempr = nrows() - 1;
+				tempr = nrows();
 			}
 			if (0 > tempc) {
 				tempc = 0;
@@ -68,18 +75,28 @@ public class Model implements IModel{
 				tempr = 0;
 			}
 		}
-		if (!e.continuous() && m_grid[(int)tempr][(int)tempc] == null) {
-			m_grid[(int)e.m_row][(int)e.m_col] = null;
-			m_grid[(int)tempr][(int)tempc] = e;
-			e.m_col = tempc;
-			e.m_row = tempr;
-			
-		}
-		if(e.continuous()) {
-			e.m_col = tempc;
-			e.m_row = tempr;
-		}
 		
+		//colisions
+		if(vectY > 0 && m_grid[(int)normalize(e.m_row+1,m_nrows)][(int)normalize(e.m_col,m_ncols)] != null) {
+			e.collision(m_grid[(int)normalize(e.m_row+1,m_nrows)][(int)normalize(e.m_col,m_ncols)]);
+			tempr = e.posY;
+		}
+		if(vectY < 0 && m_grid[(int)normalize(e.m_row-1,m_nrows)][(int)normalize(e.m_col,m_ncols)] != null) {
+			e.collision(m_grid[(int)normalize(e.m_row-1,m_nrows)][(int)normalize(e.m_col,m_ncols)]);
+			tempr = e.posY;
+		}
+		if(vectX > 0 && m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col+1,m_ncols)] != null) {
+			e.collision(m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col+1,m_ncols)]);
+			tempc = e.posX;
+		}
+		if(vectX < 0 && m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col-1,m_ncols)] != null ) {
+			e.collision(m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col-1,m_ncols)]);
+			tempc = e.posX;
+		}
+		m_grid[e.m_row][e.m_col] = null;
+		e.posX = tempc;
+		e.posY = tempr;
+		m_grid[(int)tempr][(int)tempc] = e;
 
 	}
 
@@ -130,20 +147,33 @@ public class Model implements IModel{
 	public int nrows() {
 		return m_nrows;
 	}
-	
-	public int pxPerMeter(int cells) {
-		return m_view.cellsTo0(cells,0);
+
+	public int pxPerMeter() {
+		return m_view.pxPerMeter();
 	}
-	
+
 	public void mouse(int x, int y) {
-		mouseX=x;
-		mouseY=y;
+		mouseX = x;
+		mouseY = y;
 	}
+
 	public int mousex() {
 		return mouseX;
 	}
+
 	public int mousey() {
 		return mouseY;
 	}
-
+	
+	
+	
+	public double orientationTo(Entity e,double x, double y) {
+		return m_view.orientationTo(e.posX,e.posY,x, y);
+	}
+	public double orientationTo(Entity self,Entity target) {
+		return m_view.orientationTo(self.posX,self.posY,target.posX, target.posY);
+	}
+	public double orientationToMouse(Entity self) {
+		return m_view.orientationTo(self.posX,self.posY,mouseX,mouseY);
+	}
 }
