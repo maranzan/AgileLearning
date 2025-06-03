@@ -1,16 +1,16 @@
-package engine.model;
+package engine.view;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
 
-import engine.view.View;
+import engine.model.Entity;
 
 public abstract class Avatar {
 	View v;
-	Entity e;
+	protected Entity e;
 
-	Avatar(View v, Entity e) {
+	protected Avatar(View v, Entity e) {
 		this.v = v;
 		this.e = e;
 		e.avatar = this;

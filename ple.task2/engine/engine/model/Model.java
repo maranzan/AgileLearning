@@ -52,53 +52,47 @@ public class Model implements IModel {
 	 * Move the given entity from its current location by adding the given number of
 	 * rows and columns to its current location.
 	 */
-	protected void move(Entity e, double nrows, double ncols) {
-		double vectX = nrows;
-		double vectY = ncols + (m_conf.gravity*e.gravity*(e.hangingTime/1000)*e.hangingTime/1000);
-		double tempc = e.posX + vectX;
-		double tempr = e.posY + vectY;
+	public void move(Entity e, double nrows, double ncols) {
+	    double vectX = nrows;
+	    double vectY = ncols + (m_conf.gravity * e.gravity * (e.hangingTime / 1000) * e.hangingTime / 1000);
+	    double tempc = e.posX + vectX;
+	    double tempr = e.posY + vectY;
 
-		if (config().tore) {
-			tempr = normalize(tempr, nrows());
-			tempc = normalize(tempc, ncols());
+	    if (config().tore) {
+	        tempr = normalize(tempr, nrows());
+	        tempc = normalize(tempc, ncols());
+	    } else {
+	        tempc = Math.max(0, Math.min(tempc, ncols()));
+	        tempr = Math.max(0, Math.min(tempr, nrows()));
+	    }
 
-		} else {
-			if (ncols() <= tempc) {
-				tempc = ncols();
-			}
-			if (nrows() <= tempr) {
-				tempr = nrows();
-			}
-			if (0 > tempc) {
-				tempc = 0;
-			}
-			if (0 > tempr) {
-				tempr = 0;
-			}
-		}
-		
-		//colisions
-		if(vectY > 0 && m_grid[(int)normalize(e.m_row+1,m_nrows)][(int)normalize(e.m_col,m_ncols)] != null) {
-			e.collision(m_grid[(int)normalize(e.m_row+1,m_nrows)][(int)normalize(e.m_col,m_ncols)]);
-			tempr = e.posY;
-		}
-		if(vectY < 0 && m_grid[(int)normalize(e.m_row-1,m_nrows)][(int)normalize(e.m_col,m_ncols)] != null) {
-			e.collision(m_grid[(int)normalize(e.m_row-1,m_nrows)][(int)normalize(e.m_col,m_ncols)]);
-			tempr = e.posY;
-		}
-		if(vectX > 0 && m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col+1,m_ncols)] != null) {
-			e.collision(m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col+1,m_ncols)]);
-			tempc = e.posX;
-		}
-		if(vectX < 0 && m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col-1,m_ncols)] != null ) {
-			e.collision(m_grid[(int)normalize(e.m_row,m_nrows)][(int)normalize(e.m_col-1,m_ncols)]);
-			tempc = e.posX;
-		}
-		m_grid[e.m_row][e.m_col] = null;
-		e.posX = tempc;
-		e.posY = tempr;
-		m_grid[(int)tempr][(int)tempc] = e;
+	    // Collisions
+	    if (vectY > 0.2 && cell((int) normalize(e.m_row + 1, m_nrows), (int) normalize(e.m_col, m_ncols)) != null) {
+	        e.collision(cell((int) normalize(e.m_row + 1, m_nrows), (int) normalize(e.m_col, m_ncols)));
+	        tempr = e.posY;
+	    }
+	    if (vectY < -0.2 && cell((int) normalize(e.m_row - 1, m_nrows), (int) normalize(e.m_col, m_ncols)) != null) {
+	        e.collision(cell((int) normalize(e.m_row - 1, m_nrows), (int) normalize(e.m_col, m_ncols)));
+	        tempr = e.posY;
+	    }
+	    if (vectX > 0.2 && cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col + 1, m_ncols)) != null) {
+	        e.collision(cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col + 1, m_ncols)));
+	        tempc = e.posX;
+	    }
+	    if (vectX < -0.2 && cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col - 1, m_ncols)) != null) {
+	        e.collision(cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col - 1, m_ncols)));
+	        tempc = e.posX;
+	    }
 
+	    m_grid[e.m_row][e.m_col] = null;
+	    e.posX = tempc;
+	    e.posY = tempr;
+	    m_grid[(int) tempr][(int) tempc] = e;
+	}
+
+	
+	public Entity cell(int x, int y) {
+		return m_grid[(int) normalize(x,nrows())][(int) normalize(y,ncols())];
 	}
 
 	/*
@@ -177,6 +171,9 @@ public class Model implements IModel {
 	}
 	public double orientationTo(Entity self,Entity target) {
 		return m_view.orientationTo(self.posX,self.posY,target.posX, target.posY);
+	}
+	public double orientationTo(double ox, double oy,double x, double y) {
+		return m_view.orientationTo(ox,oy,x, y);
 	}
 	public double orientationToMouse(Entity self) {
 		return m_view.orientationTo(self.posX,self.posY,mouseX,mouseY);

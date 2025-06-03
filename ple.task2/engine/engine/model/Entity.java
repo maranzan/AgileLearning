@@ -2,14 +2,19 @@ package engine.model;
 
 import java.awt.Polygon;
 
+import engine.Category;
+import engine.brain.Bot;
+import engine.brain.IBrain.IBot;
 import engine.utils.Utils;
+import engine.view.Avatar;
 
 public abstract class Entity {
-	protected Model m_model;
+	public Model m_model;
 	protected int m_row, m_col;
-	protected double posX = -1, posY = -1;
+	public double posX = -1;
+	public double posY = -1;
 	protected double speedX = 0, speedY = 0;
-	protected double m_orientation;
+	public double m_orientation;
 	protected boolean continuous;
 	private int REPLACINGDELAY = 1000;
 	private Utils Ut;
@@ -17,6 +22,11 @@ public abstract class Entity {
 	public int gravity;
 	protected int hangingTime = 0;
 	public Object avatar;
+	public Stunt stunt;
+	public Bot bot;
+	public double targetx = m_col;
+	public double targety = m_row;
+	protected Category category;
 
 	protected Entity(Model m, int r, int c, int o) {
 		m_model = m;
@@ -27,8 +37,9 @@ public abstract class Entity {
 		Ut = new Utils();
 	}
 
-
-	public abstract Avatar avatar();
+	public Stunt stunt() {
+		return stunt;
+	}
 	
 	//e est l'entite rencontree
 	public abstract void subCollision(Entity e);
@@ -110,6 +121,7 @@ public abstract class Entity {
 			m_row = (int) posY;
 			m_model.move(this, speedX*ms/50, speedY*ms/50);
 		}
+		//stunt.move(speedX*ms/50,  speedY*ms/50);
 		
 	}
 	
@@ -142,6 +154,7 @@ public abstract class Entity {
 	
 	private boolean firstRelocate = true;
 	
+	
 	private void relocate() {
 		firstRelocate = true;
 		if(firstRelocate) {
@@ -171,6 +184,13 @@ public abstract class Entity {
 	public void target(boolean tar) {
 		  targetMode = tar;
 	  }
+	
+	public Category category() {
+		return category;
+	}
+
+
+	
 	
 	
 

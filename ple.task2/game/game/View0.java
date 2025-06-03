@@ -7,9 +7,10 @@ import java.awt.geom.AffineTransform;
 import java.util.Iterator;
 import java.util.LinkedList;
 
+import Avatars.*;
 import engine.IModel;
 import engine.model.Entity;
-import engine.model.Avatar;
+import engine.view.Avatar;
 import engine.view.View;
 import oop.graphics.Canvas;
 
@@ -51,14 +52,32 @@ public class View0 extends View {
 
 	@Override
 	public void tick(int ms) {
-		oX = -m_model.player().posX() * m_model.pxPerMeter() + m_canvas.getWidth() / 2;
-		oY = -m_model.player().posY() * m_model.pxPerMeter() + m_canvas.getHeight() / 2;
+		oX = -m_model.player().posX() * m_model.pxPerMeter() * zoom + m_canvas.getWidth() / 2;
+		oY = -m_model.player().posY() * m_model.pxPerMeter() * zoom  + m_canvas.getHeight() / 2;
 
 	}
 
 	@Override
 	public void birth(Entity e) {
-		listA.add(e.avatar());
+		Avatar a = null;
+		switch(e.getClass().getSimpleName()) {
+		case "Player":
+			a = new PlayerAvatar(this,e);
+			break;
+		case "Bullet":
+			a = new BulletAvatar(this,e);
+			break;
+		case "BotDoll":
+			a = new BotAvatar(this,e);
+			break;
+			
+		}
+		
+		if(a != null) {
+			listA.add(a);
+			e.avatar = a;
+		}
+		
 		
 	}
 

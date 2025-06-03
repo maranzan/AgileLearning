@@ -37,7 +37,6 @@ public abstract class Controller implements IController {
 
 	protected abstract void moved(Canvas canvas, int px, int py);
 	
-	public abstract void arrow(double x, double y);
 
 	class KeyListener implements Canvas.KeyListener {
 
@@ -58,31 +57,8 @@ public abstract class Controller implements IController {
 			case oop.graphics.VirtualKeyCodes.VK_ALT:
 				m_alt = true;
 				break;
-
-			case oop.graphics.VirtualKeyCodes.VK_LEFT:
-			case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
-				Left = -1;
-				break;
-			case oop.graphics.VirtualKeyCodes.VK_RIGHT:
-			case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
-				Right = 1;
-				break;
-			case oop.graphics.VirtualKeyCodes.VK_UP:
-			case oop.graphics.VirtualKeyCodes.VK_KP_UP:
-				Up = -1;
-				break;
-			case oop.graphics.VirtualKeyCodes.VK_DOWN:
-			case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
-				Down = 1;
-				break;
 			default:
 				Controller.this.pressed(canvas, keyCode, keyChar);
-			}
-			if(m_control) {
-				m_view.speed(Left + Right, Up + Down);
-			}
-			else {
-				arrow(Left + Right, Up + Down);
 			}
 		}
 
@@ -123,11 +99,9 @@ public abstract class Controller implements IController {
 			}
 			if(m_control) {
 				m_view.speed(Left + Right, Up + Down);
-				arrow(0,0);
 			}
 			else {
 				m_view.speed(0,0);
-				arrow(Left + Right, Up + Down);
 			}
 		}
 

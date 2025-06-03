@@ -4,8 +4,10 @@ import java.awt.Graphics2D;
 import java.util.Iterator;
 
 import engine.IModel;
-import engine.IModel.Config;
+import engine.IModel.Config;import engine.brain.Brain;
+import engine.brain.WalkerBot;
 import engine.controller.Controller;
+import engine.model.BotDoll;
 import engine.model.Entity;
 import engine.model.Model;
 import engine.model.Player;
@@ -38,7 +40,16 @@ public class Game {
 
 		t = new Ticker(this);
 
-		new Player(m_model, 1, 1, 0);
+		new Player(m_model, 10, 15, 0);
+		
+		
+		for(int i = 0;i<1;i++) {
+			new BotDoll(m_model, 10, i, 0, 0);
+		}
+		
+		for(int i = 0;i<1;i++) {
+			new BotDoll(m_model, 11, i, 0, 1);
+		}
 
 	}
 

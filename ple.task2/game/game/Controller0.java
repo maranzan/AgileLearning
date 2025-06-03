@@ -40,19 +40,25 @@ public class Controller0 extends Controller {
 		case oop.graphics.VirtualKeyCodes.VK_SPACE:
 			m_model.player().shoot();
 			break;
+		case oop.graphics.VirtualKeyCodes.VK_LEFT:
+		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
+			m_model.player().stunt().move(-1, 0);
+			break;
+		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
+		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
+			m_model.player().stunt().move(1, 0);
+			break;
+		case oop.graphics.VirtualKeyCodes.VK_UP:
+		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
+			m_model.player().stunt().move(0, -1);
+			break;
+		case oop.graphics.VirtualKeyCodes.VK_DOWN:
+		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
+			m_model.player().stunt().move(0, 1);
+			break;
 		}
 	}
 	
-	@Override
-	public void arrow(double x, double y) {
-		if(m_shift) {
-			m_model.player().rotate(x*90);
-		}
-		else {
-			m_model.player().speed(x, y);
-		}
-		
-	}
 
 	@Override
 	protected void released(Canvas canvas, int keyCode, char keyChar) {

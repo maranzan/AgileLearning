@@ -4,11 +4,16 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
 import java.awt.geom.AffineTransform;
+
+import engine.Category;
+import engine.brain.Direction;
+import engine.view.Avatar;
 import engine.view.View;
 
 public class Bullet extends Entity {
 	int deathTimer = 100000;
 	boolean targetMode = false;
+	
 
 	public Bullet(Model m, int x, int y, int o) {
 		super(m, x, y, o);
@@ -18,7 +23,8 @@ public class Bullet extends Entity {
 		speedX = -Math.sin(angleInRadians);
 		speedY = Math.cos(angleInRadians);
 		gravity = 1;
-		avatar = new BulletAvatar(m_model.view(),this);
+		stunt = new BulletStunt(m_model, this);
+		category = new BulletCategory();
 	}
 
 	@Override
@@ -47,42 +53,52 @@ public class Bullet extends Entity {
 		// vitesse constante
 	}
 
+
 	@Override
-	public Avatar avatar() {
-		avatar = new BulletAvatar(m_model.view(),this);
-		return (Avatar) avatar;
+	public Stunt stunt() {
+		return new BulletStunt(m_model,this);
 	}
 
-	private class BulletAvatar extends Avatar {
-		Polygon triangle;
+	private class BulletStunt extends Stunt {
 
-		BulletAvatar(View v, Entity e) {
-			super(v, e);
-			Polygon triangle = new Polygon();
-
-			int cellsize = m_model.pxPerMeter();
-			int y1 = 0, x1 = cellsize / 5;
-			int y2 = cellsize / 5, x2 = -cellsize / 5;
-			int y3 = -cellsize / 5, x3 = -cellsize / 5;
-
-			triangle.addPoint(x1, y1);
-			triangle.addPoint(x2, y2);
-			triangle.addPoint(x3, y3);
+		protected BulletStunt(Model m, Entity e) {
+			super(m, e);
 		}
 
 		@Override
-		public void render(Graphics2D g, float zoom) {
-			double d = orientation();
-			double rot = Math.toRadians(d);
-			Color oldColor = g.getColor();
-			AffineTransform saved = g.getTransform();
-			g.translate(posX, posY);
-			g.rotate(rot);
-			g.setColor(java.awt.Color.RED);
-			g.fillPolygon(triangle);
-			g.setTransform(saved);
-			g.setColor(oldColor);
+		public void move(double nrows, double ncols) {
+			// TODO Auto-generated method stub
+			
+		}
 
+		@Override
+		public void rotate(double angle) {
+			// TODO Auto-generated method stub
+			
+		}
+
+		@Override
+		public void move(Direction e2) {
+			// TODO Auto-generated method stub
+			
 		}
 	}
+	
+	private class BulletCategory extends Category{
+
+		@Override
+		public boolean equals(Category c) {
+			if(c.getClass()==this.getClass()) {
+				return true;
+			}
+			return false;
+		}
+
+		@Override
+		public boolean specializes(Category c) {
+			return false;
+		}
+		
+	}
+	
 }

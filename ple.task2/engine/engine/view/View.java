@@ -82,7 +82,6 @@ public abstract class View implements IView {
 	}
 
 	public int pxPerMeter() {
-		cellsize();
 		return cellsize;
 	}
 	
@@ -90,13 +89,14 @@ public abstract class View implements IView {
 		int min = Math.min(m_canvas.getHeight(), m_canvas.getWidth());
 
 		if (m_canvas.getHeight()/m_model.nrows() < m_canvas.getWidth()/m_model.ncols()) {
-			cellsize = min*zoom / m_model.nrows();
+			cellsize = min / m_model.nrows();
 		} else {
-			cellsize = min*zoom / m_model.ncols();
+			cellsize = min / m_model.ncols();
 		}
 	}
 
 	public void paint(Canvas canvas, Graphics2D g) {
+		cellsize();
 		g.setColor(java.awt.Color.GRAY);
 		g.fillRect(0, 0, m_canvas.getWidth(), m_canvas.getHeight());
 		g.translate(oX, oY);
@@ -114,20 +114,26 @@ public abstract class View implements IView {
 		g.setColor(java.awt.Color.BLACK);
 
 		for (int i = 0; i <= m_model.ncols(); i++) {
-			g.fillRect(i * cellsize, 0, ligne, cellsize * m_model.nrows() + ligne);
+			g.fillRect(i * cellsize * zoom, 0, ligne, cellsize*zoom * m_model.nrows() + ligne);
 		}
 		for (int i = 0; i <= m_model.nrows(); i++) {
-			g.fillRect(0, i * cellsize, cellsize * m_model.ncols() + ligne, ligne);
+			g.fillRect(0, i * cellsize*zoom, cellsize * zoom * m_model.ncols() + ligne, ligne);
 		}
 	}
 	
 	public double orientationTo(double ox, double oy,double x, double y) {
-		double orientation = Ut.theta((float)(x - ox),(float)(y - oy));
+		if(ox ==x && oy==y) {
+			return 0;
+		}
+		double orientation = Ut.theta((float)(x - ox * zoom),(float)(y - oy * zoom));
 		return orientation;
 	}
 	
 	public double orientationTo(double ox, double oy,int px, int py) {
-		double orientation = Ut.theta((float)(distXpx(px)/cellsize - ox),(float)(distYpx(py)/cellsize - oy));
+		if(ox == px && oy== py) {
+			return 0;
+		}
+		double orientation = Ut.theta((float)(distXpx(px)/cellsize - ox * zoom),(float)(distYpx(py)/cellsize - oy * zoom));
 		return orientation;
 	}
 
