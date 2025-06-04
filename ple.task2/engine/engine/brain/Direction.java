@@ -1,5 +1,7 @@
 package engine.brain;
 
+import engine.model.Entity;
+
 public abstract class Direction {
 	
 	protected int angle;
@@ -21,7 +23,8 @@ public abstract class Direction {
 
 	public abstract Direction rotate(int angle);
 
-	public abstract Direction cardinalOf();
+	public abstract Direction cardinalOf(Entity d);
+	public abstract Direction cardinalOf(int dir);
 	
 	static {
 		N = new Absolute(270);
@@ -64,12 +67,11 @@ public abstract class Direction {
 
 		@Override
 		public Direction rotate(int angle) {
-			this.angle+=angle;
-			return cardinalOf();
+			return cardinalOf(angle+degrees());
 		}
 
 		@Override
-		public Direction cardinalOf() {
+		public Direction cardinalOf(Entity d) {
 			if(degrees() == 0) {
 				return E;
 			}
@@ -84,6 +86,13 @@ public abstract class Direction {
 			}
 			return null;
 			
+		}
+		
+
+		@Override
+		public Direction cardinalOf(int dir) {
+			// TODO Auto-generated method stub
+			return null;
 		}
 	}
 	// must be static
@@ -114,26 +123,49 @@ public abstract class Direction {
 
 		@Override
 		public Direction rotate(int angle) {
-			this.angle+=angle;
-			return cardinalOf();
+			return cardinalOf(angle+degrees());
 		}
 
 		@Override
-		public Direction cardinalOf() {
-			if(degrees() == 0) {
-				return E;
+		public Direction cardinalOf(Entity e) {
+			int dir = (int) (e.orientation()+degrees());
+			while(dir<0) {
+				dir=270;
 			}
-			if(degrees() == 90) {
-				return S;
+			while(dir>270) {
+				dir=0;
 			}
-			if(degrees() == 180) {
-				return W;
+			switch(dir) {
+			case 0:
+				return Direction.E;
+			case 90:
+				return Direction.S;
+			case 180:
+				return Direction.W;
+			case 270:
+				return Direction.N;
 			}
-			if(degrees() == 270) {
-				return N;
-			}
-			return null;
+			return Direction.N;
 			
+		}
+		
+		public Direction cardinalOf(int dir) {
+			Direction d = null;
+			switch(dir) {
+			case 0:
+				d=Direction.E;
+				break;
+			case 90:
+				d=Direction.S;
+				break;
+			case 180:
+				d=Direction.W;
+				break;
+			case 270:
+				d=Direction.N;
+				break;
+			}
+			return d;
 		}
 	}
 }

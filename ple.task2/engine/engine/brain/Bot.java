@@ -21,7 +21,7 @@ public abstract class Bot implements IBot {
 
 	protected Entity cell(Direction d) {
 		if(d.getClass().equals(Direction.F.getClass()) ) {
-			d = e.bot.cardinalOf(d);
+			d = d.cardinalOf(e);
 		}
 		int c = e.col();
 		int r = e.row();
@@ -42,7 +42,7 @@ public abstract class Bot implements IBot {
 
 	protected Entity cell(Direction d, Category c) {
 		if(d.getClass().equals(Direction.F.getClass()) ) {
-			d = e.bot.cardinalOf(d);
+			d = d.cardinalOf(e);
 		}
 		Entity e = cell(d);
 		if(e.category().equals(c)) {
@@ -51,48 +51,7 @@ public abstract class Bot implements IBot {
 		return null;
 	}
 	
-	public Direction cardinalOf(Direction d) {
-		int dir = (int) (d.degrees() + e.orientation());
-		while(dir<0) {
-			dir=270;
-		}
-		while(dir>270) {
-			dir=0;
-		}
-		switch(dir) {
-		case 0:
-			d=Direction.E;
-			break;
-		case 90:
-			d=Direction.S;
-			break;
-		case 180:
-			d=Direction.W;
-			break;
-		case 270:
-			d=Direction.N;
-			break;
-		}
-		return d;
-	}
-	public Direction cardinalOf(int dir) {
-		Direction d = null;
-		switch(dir) {
-		case 0:
-			d=Direction.E;
-			break;
-		case 90:
-			d=Direction.S;
-			break;
-		case 180:
-			d=Direction.W;
-			break;
-		case 270:
-			d=Direction.N;
-			break;
-		}
-		return d;
-	}
+	
 
 	protected Entity closest(Category c) { return e.m_model.player(); }
 }

@@ -52,42 +52,19 @@ public class Model implements IModel {
 	 * Move the given entity from its current location by adding the given number of
 	 * rows and columns to its current location.
 	 */
-	public void move(Entity e, double nrows, double ncols) {
-	    double vectX = nrows;
-	    double vectY = ncols + (m_conf.gravity * e.gravity * (e.hangingTime / 1000) * e.hangingTime / 1000);
-	    double tempc = e.posX + vectX;
-	    double tempr = e.posY + vectY;
-
-	    if (config().tore) {
-	        tempr = normalize(tempr, nrows());
-	        tempc = normalize(tempc, ncols());
-	    } else {
-	        tempc = Math.max(0, Math.min(tempc, ncols()));
-	        tempr = Math.max(0, Math.min(tempr, nrows()));
-	    }
-
-	    // Collisions
-	    if (vectY > 0.2 && cell((int) normalize(e.m_row + 1, m_nrows), (int) normalize(e.m_col, m_ncols)) != null) {
-	        e.collision(cell((int) normalize(e.m_row + 1, m_nrows), (int) normalize(e.m_col, m_ncols)));
-	        tempr = e.posY;
-	    }
-	    if (vectY < -0.2 && cell((int) normalize(e.m_row - 1, m_nrows), (int) normalize(e.m_col, m_ncols)) != null) {
-	        e.collision(cell((int) normalize(e.m_row - 1, m_nrows), (int) normalize(e.m_col, m_ncols)));
-	        tempr = e.posY;
-	    }
-	    if (vectX > 0.2 && cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col + 1, m_ncols)) != null) {
-	        e.collision(cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col + 1, m_ncols)));
-	        tempc = e.posX;
-	    }
-	    if (vectX < -0.2 && cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col - 1, m_ncols)) != null) {
-	        e.collision(cell((int) normalize(e.m_row, m_nrows), (int) normalize(e.m_col - 1, m_ncols)));
-	        tempc = e.posX;
-	    }
-
-	    m_grid[e.m_row][e.m_col] = null;
-	    e.posX = tempc;
-	    e.posY = tempr;
-	    m_grid[(int) tempr][(int) tempc] = e;
+	public void move(Entity e, double ncols, double nrows) {
+	    int tempc = (int) ncols + e.m_col;
+	    int tempr = (int) nrows + e.m_row;
+	    tempc = (int) normalize(tempc, ncols());
+	    tempr = (int) normalize(tempr, nrows());
+		if(cell(tempr,tempc) != null) {
+			e.collision(e);
+			return;
+		}
+		m_grid[e.row()][e.col()] = null;
+		m_grid[tempr][tempc] = e;
+	    e.m_col = tempc;
+	    e.m_row = tempr;
 	}
 
 	
@@ -99,12 +76,23 @@ public class Model implements IModel {
 	 * Normalize a number back to the range [0,lengh[
 	 */
 	private double normalize(double n, int length) {
-		while (n >= length) {
-			n -= length;
+		if(m_conf.tore) {
+			if(n>=length) {
+				n= 0;
+			}
+			if(n<0) {
+				n= length - 1;
+			}
 		}
-		while (n < 0) {
-			n += length;
+		else {
+			while (n >= length) {
+				n -= length;
+			}
+			while (n < 0) {
+				n += length;
+			}
 		}
+		
 		return n;
 	}
 

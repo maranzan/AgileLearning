@@ -15,21 +15,24 @@ public class PlayerStunt extends Stunt{
 
 	@Override
 	public void move(double nrows, double ncols) {
-		if (nrows == 0 && ncols == 0) {
-			return;
-		}
-
-		if ((int) e.targety == (int) e.row() && (int) e.targetx == (int) e.col()) {
-			e.targetx += nrows;
-			e.targety += ncols;
-			e.targetx = normalize(e.targetx, e.m_model.ncols());
-			e.targety = normalize(e.targety, e.m_model.nrows());
-			e.m_orientation = e.m_model.orientationTo(0, 0, nrows, ncols);
-		}
-		e.speed(nrows, ncols);
+		
+//		if (nrows == 0 && ncols == 0) {
+//			return;
+//		}
+//
+//		if ((int) e.targety == (int) e.row() && (int) e.targetx == (int) e.col()) {
+//			e.targetx += nrows;
+//			e.targety += ncols;
+//			e.targetx = normalize(e.targetx, e.m_model.ncols());
+//			e.targety = normalize(e.targety, e.m_model.nrows());
+//			e.m_orientation = e.m_model.orientationTo(0, 0, nrows, ncols);
+//		}
+//		e.speed(nrows, ncols);
 //		if (!(e.row() == e.targetx && e.col() == e.targety)) {
 //			e.speed(0, 0);
 //		}
+		e.m_orientation = e.m_model.orientationTo(0,0,nrows,ncols);
+		move(nrows,ncols);	
 
 	}
 

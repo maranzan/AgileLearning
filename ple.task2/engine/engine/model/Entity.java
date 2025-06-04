@@ -116,11 +116,11 @@ public abstract class Entity {
 
 	
 	public void move(int ms) {
-		if(posX >= 0 && posY >= 0) {
-			m_col = (int) posX;
-			m_row = (int) posY;
-			m_model.move(this, speedX*ms/50, speedY*ms/50);
-		}
+//		if(posX >= 0 && posY >= 0) {
+//			m_col = (int) posX;
+//			m_row = (int) posY;
+//			m_model.move(this, speedX*ms/50, speedY*ms/50);
+//		}
 		//stunt.move(speedX*ms/50,  speedY*ms/50);
 		
 	}
@@ -131,46 +131,15 @@ public abstract class Entity {
 	protected abstract void subTick(int ms);
 	
 	public void tick(int ms) {
-		if(gravity>0 && hangingTime<4000) {
-			hangingTime+=ms;
-		}
-		if(targetMode) {
-			m_orientation = m_model.orientationToMouse(this);
-		}
-		if(speedX == 0 && speedY == 0) {
-			replacingDelay -= ms;
-			if(replacingDelay<0 && !relocating && (Math.abs(posX-m_col+0.5)>0.01 && Math.abs(posY-m_row+0.5)>0.01)) {
-				relocating = true;
-				relocate();
-				replacingDelay = REPLACINGDELAY;
-			}
-		}
-		else {
-			replacingDelay = REPLACINGDELAY;
-		}
-		move(ms);
+		posX = m_col;
+		posY = m_row;
+		posX += 0.5;
+		posY += 0.5;
 		subTick(ms);
 	}
 	
 	private boolean firstRelocate = true;
 	
-	
-	private void relocate() {
-		firstRelocate = true;
-		if(firstRelocate) {
-			posX = m_col;
-			posY = m_row;
-			posX+=0.5;
-			posY+=0.5;
-			firstRelocate = false;
-		}
-		else {
-			moveTowards((float)(m_col + 0.5),(float)(m_row + 0.5));
-			
-		}
-		relocating = false;
-		
-	}
 	
 	public void moveTowards(double x, double y) {
 		while(Math.abs(posX-x)>0.01 && Math.abs(posY-y)>0.01) {

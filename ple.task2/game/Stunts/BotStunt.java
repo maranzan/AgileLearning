@@ -23,23 +23,11 @@ public class BotStunt extends Stunt {
 	}
 
 	public void move(Direction d) {
-
-		if(d.getClass().equals(Direction.F.getClass()) ) {
-			d = e.bot.cardinalOf(d);
-		}
+		int dir = 0;
+		d = d.cardinalOf(e);
 		e.m_orientation = d.degrees();
-		if (Direction.E.degrees() == d.degrees()) {
-			move(1, 0);
-		}
-		if (Direction.S.equals(d)) {
-			move(0, 1);
-		}
-		if (Direction.N.equals(d)) {
-			move(0, -1);
-		}
-		if (Direction.W.equals(d)) {
-			move(-1, 0);
-		}
+		double o = Math.toRadians(e.orientation());
+		move(Math.cos(o),Math.sin(o));
 		
 	}
 

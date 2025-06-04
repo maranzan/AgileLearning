@@ -12,15 +12,10 @@ public class TrackerBot extends Bot {
 		Entity target = closest(new PlayerCategory());
 		if (target == null)
 			return;
-		Direction d = cardinalOf(((int)e.m_model.orientationTo(e, target))-((int)e.m_model.orientationTo(e, target))%90);
-		if (d == Direction.N)
-			e.stunt().move(Direction.N);
-		if (d == Direction.E)
-			e.stunt().move(Direction.E);
-		if (d == Direction.S)
-			e.stunt().move(Direction.S);
-		if (d == Direction.W)
-			e.stunt().move(Direction.W);
+		Direction o = Direction.N.cardinalOf((int)target.orientation());
+		if(o.equals(o)) {
+			
+		}
 	}
 
 	@Override

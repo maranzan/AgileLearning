@@ -16,6 +16,11 @@ public class Player extends Entity {
 		category = new PlayerCategory();
 
 	}
+	
+	public void move(int nrows, int ncols) {
+		
+		m_model.move(this, nrows, ncols);
+	}
 
 	@Override
 	protected void subTick(int ms) {

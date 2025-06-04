@@ -47,9 +47,9 @@ public class Game {
 			new BotDoll(m_model, 10, i, 0, 0);
 		}
 		
-		for(int i = 0;i<1;i++) {
-			new BotDoll(m_model, 11, i, 0, 1);
-		}
+//		for(int i = 0;i<1;i++) {
+//			new BotDoll(m_model, 11, i, 0, 1);
+//		}
 
 	}
 
