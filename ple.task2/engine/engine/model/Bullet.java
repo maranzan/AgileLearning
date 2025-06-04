@@ -65,7 +65,6 @@ public class Bullet extends Entity {
 			super(m, e);
 		}
 
-		@Override
 		public void move(double nrows, double ncols) {
 			// TODO Auto-generated method stub
 			
@@ -79,6 +78,12 @@ public class Bullet extends Entity {
 
 		@Override
 		public void move(Direction e2) {
+			// TODO Auto-generated method stub
+			
+		}
+
+		@Override
+		protected void move(int nrows, int ncols) {
 			// TODO Auto-generated method stub
 			
 		}

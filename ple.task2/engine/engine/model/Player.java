@@ -3,6 +3,8 @@ package engine.model;
 
 import Stunts.PlayerStunt;
 import engine.Category;
+import engine.brain.Brain;
+import engine.brain.PlayerBot;
 
 public class Player extends Entity {
 
@@ -14,6 +16,7 @@ public class Player extends Entity {
 		m.setPlayer(this);
 		gravity = 1;
 		category = new PlayerCategory();
+		bot = new PlayerBot(new Brain(),this);
 
 	}
 	

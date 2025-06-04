@@ -42,19 +42,19 @@ public class Controller0 extends Controller {
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_LEFT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
-			m_model.player().stunt().move(-1, 0);
+			m_model.player().stunt().moveDelayed(-1, 0);
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
-			m_model.player().stunt().move(1, 0);
+			m_model.player().stunt().moveDelayed(1, 0);
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_UP:
 		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
-			m_model.player().stunt().move(0, -1);
+			m_model.player().stunt().moveDelayed(0, -1);
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_DOWN:
 		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
-			m_model.player().stunt().move(0, 1);
+			m_model.player().stunt().moveDelayed(0, 1);
 			break;
 		}
 	}
