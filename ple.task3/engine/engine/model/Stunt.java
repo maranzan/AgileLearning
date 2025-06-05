@@ -88,11 +88,11 @@ public abstract class Stunt {
 		public void run() {
 			if(progression-progression%0.1 == (double)(totalFrame/2)/totalFrame && !moved) {
 				moved = true;
-				//move(nrows, ncols);
+				move(nrows, ncols);
 			}
 			if (frame <= 0) {
 				//System.out.println("fin");
-				move(nrows, ncols);
+				//move(nrows, ncols);
 				action = null;
 			} else {
 				frame -= 1;

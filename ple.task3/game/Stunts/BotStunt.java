@@ -9,8 +9,6 @@ public class BotStunt extends Stunt {
 
 	public BotStunt(Model m, Entity e) {
 		super(m, e);
-		e.targetx = e.col();
-		e.targety = e.row();
 	}
 
 	@Override

@@ -31,7 +31,7 @@ public class Game {
 		conf.tore = true;
 		conf.gravity = 0;
 
-		m_model = new Model(nrows, ncols);
+		m_model = new Model(ncols, nrows);
 		m_model.config(conf); // configure before adding entities
 
 		m_view = new View0(canvas, m_model);
@@ -40,11 +40,11 @@ public class Game {
 
 		t = new Ticker(this);
 
-		new Player(m_model, 10, 15, 0);
+		new Player(m_model, 15, 10, 0);
 		
 		
 		for(int i = 0;i<1;i++) {
-			new BotDoll(m_model, 10, i, 0, 0);
+			new BotDoll(m_model, i, 10, 0, 0);
 		}
 		
 //		for(int i = 0;i<1;i++) {

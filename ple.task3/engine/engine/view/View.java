@@ -101,7 +101,7 @@ public abstract class View implements IView {
 		g.fillRect(0, 0, m_canvas.getWidth(), m_canvas.getHeight());
 		g.translate(oX, oY);
 		g.setColor(java.awt.Color.GRAY);
-		g.fillRect(0, 0, m_model.ncols()*pxPerMeter()*zoom, m_model.nrows()*pxPerMeter()*zoom);
+		g.fillRect(0, 0, m_model.nrows()*pxPerMeter()*zoom, m_model.ncols()*pxPerMeter()*zoom);
 		debugMode(g);
 		subPaint(g,oX,oY,zoom);
 		
@@ -115,10 +115,10 @@ public abstract class View implements IView {
 		g.setColor(java.awt.Color.BLACK);
 
 		for (int i = 0; i <= m_model.ncols(); i++) {
-			g.fillRect(i * cellsize * zoom, 0, ligne, cellsize*zoom * m_model.nrows() + ligne);
+			g.fillRect(0, i * cellsize * zoom, cellsize*zoom * m_model.nrows() + ligne, ligne);
 		}
 		for (int i = 0; i <= m_model.nrows(); i++) {
-			g.fillRect(0, i * cellsize*zoom, cellsize * zoom * m_model.ncols() + ligne, ligne);
+			g.fillRect(i * cellsize*zoom, 0, ligne, cellsize * zoom * m_model.ncols() + ligne);
 		}
 	}
 	

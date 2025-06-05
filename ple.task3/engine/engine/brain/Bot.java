@@ -26,16 +26,16 @@ public abstract class Bot implements IBot {
 		int c = e.col();
 		int r = e.row();
 		if(d.equals(Direction.E)) {
-			return e.m_model.cell(r,c+1);
-		}
-		if(d.equals(Direction.S)) {
 			return e.m_model.cell(r+1,c);
 		}
+		if(d.equals(Direction.S)) {
+			return e.m_model.cell(r,c+1);
+		}
 		if(d.equals(Direction.W)) {
-			return e.m_model.cell(r,c-1);
+			return e.m_model.cell(r-1,c);
 		}
 		if(d.equals(Direction.N)) {
-			return e.m_model.cell(r-1,c);
+			return e.m_model.cell(r,c-1);
 		}
 		return null;
 	}

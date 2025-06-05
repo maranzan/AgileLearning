@@ -26,9 +26,16 @@ public class PlayerAvatar extends Avatar {
 //			System.out.println("alala zbi");
 			int nrows = ((Motion) e.stunt().action()).getR();
 			int ncols = ((Motion) e.stunt().action()).getC();
+			if(e.progression()<0.5) {
+				e.posY = e.col() + 0.5 + e.progression() * ncols;
+				e.posX = e.row() + 0.5 + e.progression() * nrows;
+			}
+			else {
 
-			e.posX = e.col() + 0.5 + e.progression() * nrows;
-			e.posY = e.row() + 0.5 + e.progression() * ncols;
+				e.posY = e.col()-ncols + 0.5 + e.progression() * (ncols);
+				e.posX = e.row()-nrows + 0.5 + e.progression() * (nrows);
+			}
+			
 
 		}
 		if (e.stunt.action() instanceof Rotation) {

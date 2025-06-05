@@ -5,7 +5,7 @@ import oop.graphics.Canvas;
 import oop.runtime.EventPump;
 import oop.tasks.Task;
 
-public class MainTask2 {
+public class MainTask3 {
 
   public static void main(String args[]) {
     EventPump ep = new EventPump();

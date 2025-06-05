@@ -24,8 +24,6 @@ public abstract class Entity {
 	public Object avatar;
 	public Stunt stunt;
 	public Bot bot;
-	public double targetx = m_col;
-	public double targety = m_row;
 	protected Category category;
 
 	protected Entity(Model m, int r, int c, int o) {
@@ -35,8 +33,8 @@ public abstract class Entity {
 		m_orientation = normalize(o);
 		m_model.addAt(this);
 		Ut = new Utils();
-		posX = m_col;
-		posY = m_row;
+		posX = m_row;
+		posY = m_col;
 		posX += 0.5;
 		posY += 0.5;
 	}

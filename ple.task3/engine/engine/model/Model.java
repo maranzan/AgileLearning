@@ -52,21 +52,21 @@ public class Model implements IModel {
 	 * Move the given entity from its current location by adding the given number of
 	 * rows and columns to its current location.
 	 */
-	public void move(Entity e, double ncols, double nrows) {
+	public void move(Entity e, double nrows, double ncols) {
 	    int tempc = (int) ncols + e.m_col;
 	    int tempr = (int) nrows + e.m_row;
 	    tempc = (int) normalize(tempc, ncols());
 	    tempr = (int) normalize(tempr, nrows());
 		if(cell(tempr,tempc) != null) {
-			e.collision(e);
+			e.collision(cell(tempr,tempc));
 			return;
 		}
 		m_grid[e.row()][e.col()] = null;
 		m_grid[tempr][tempc] = e;
 	    e.m_col = tempc;
 	    e.m_row = tempr;
-	    e.posX = e.m_col;
-		e.posY = e.m_row;
+	    e.posX = e.m_row;
+		e.posY = e.m_col;
 		e.posX += 0.5;
 		e.posY += 0.5;
 	}

@@ -35,29 +35,21 @@ public class BotAvatar extends Avatar{
 
 		}
 		double d = e.orientation();
-		if(e.stunt.action() instanceof Motion) {
-//			System.out.println("alala zbi");
+		
+		if (e.stunt.action() instanceof Motion) {
 			int nrows = ((Motion) e.stunt().action()).getR();
 			int ncols = ((Motion) e.stunt().action()).getC();
-			double prog = e.progression();
-			e.posX = e.col()+0.5+e.progression() * nrows;
-			e.posY = e.row()+0.5+e.progression() * ncols;
-			
-		}
-		if(e.stunt.action() instanceof Rotation) {
-			int angle = ((Rotation) e.stunt().action()).getR();
-			int delta = (int) (e.orientation()-angle);
-			while(delta>180) {
-				delta -= 360;
+			if(e.progression()<0.5) {
+
+				e.posY = e.col() + 0.5 + e.progression() * ncols;
+				e.posX = e.row() + 0.5 + e.progression() * nrows;
 			}
-			while(delta<-180) {
-				delta+= 360;
+			else {
+				e.posY = e.col()-ncols + 0.5 + e.progression() * (ncols);
+				e.posX = e.row()-nrows + 0.5 + e.progression() * (nrows);
 			}
-//			System.out.println("alala zbi");
 			
-			double prog = e.progression();			
-			d = e.orientation() - prog * delta;
-			
+
 		}
 		this.zoom = zoom;
 		double rot = Math.toRadians(d);

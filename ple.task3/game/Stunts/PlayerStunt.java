@@ -9,8 +9,6 @@ public class PlayerStunt extends Stunt{
 
 	public PlayerStunt(Model m, Entity e) {
 		super(m, e);
-		e.targetx = e.col();
-		e.targety = e.row();
 	}
 	
 	@Override
