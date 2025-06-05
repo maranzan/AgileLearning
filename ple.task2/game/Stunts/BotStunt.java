@@ -27,7 +27,7 @@ public class BotStunt extends Stunt {
 		d = d.cardinalOf(e);
 		e.m_orientation = d.degrees();
 		double o = Math.toRadians(e.orientation());
-		move(Math.cos(o),Math.sin(o));
+		moveDelayed((int)Math.cos(o),(int)Math.sin(o));
 		
 	}
 

@@ -17,8 +17,8 @@ public class Bullet extends Entity {
 
 	public Bullet(Model m, int x, int y, int o) {
 		super(m, x, y, o);
-		posX = x;
-		posY = y;
+		posX = y;
+		posY = x;
 		double angleInRadians = Math.toRadians(m_orientation - 90);
 		speedX = -Math.sin(angleInRadians);
 		speedY = Math.cos(angleInRadians);
@@ -29,6 +29,8 @@ public class Bullet extends Entity {
 
 	@Override
 	protected void subTick(int ms) {
+		m_model.move(this, speedX, speedY);
+		
 		deathTimer -= ms;
 		if (deathTimer < 0) {
 			die();
@@ -82,11 +84,6 @@ public class Bullet extends Entity {
 			
 		}
 
-		@Override
-		protected void move(int nrows, int ncols) {
-			// TODO Auto-generated method stub
-			
-		}
 	}
 	
 	private class BulletCategory extends Category{

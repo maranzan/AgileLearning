@@ -65,6 +65,10 @@ public class Model implements IModel {
 		m_grid[tempr][tempc] = e;
 	    e.m_col = tempc;
 	    e.m_row = tempr;
+	    e.posX = e.m_col;
+		e.posY = e.m_row;
+		e.posX += 0.5;
+		e.posY += 0.5;
 	}
 
 	

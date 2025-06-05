@@ -15,8 +15,7 @@ public class PlayerStunt extends Stunt{
 	
 	@Override
 	public void move(double nrows, double ncols) {
-		e.m_orientation = e.m_model.orientationTo(0,0,ncols,nrows);
-		e.m_model.move(e,(int)ncols,(int)nrows);
+		e.m_model.move(e,(int)nrows,(int)ncols);
 
 	}
 
@@ -32,8 +31,7 @@ public class PlayerStunt extends Stunt{
 
 	@Override
 	public void rotate(double angle) {
-		// Auto-generated method stub
-
+		e.m_orientation = angle;
 	}
 
 	@Override

@@ -32,33 +32,48 @@ public class Controller0 extends Controller {
 	@Override
 	protected void pressed(Canvas canvas, int keyCode, char keyChar) {
 		switch (keyCode) {
-			
+
 		case oop.graphics.VirtualKeyCodes.VK_T:
 			m_model.player().target(true);
 			break;
-			
+
 		case oop.graphics.VirtualKeyCodes.VK_SPACE:
 			m_model.player().shoot();
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_LEFT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
-			m_model.player().stunt().moveDelayed(-1, 0);
+			if (m_shift) {
+				m_model.player().stunt().rotateDelayed((int) Utils.theta(-1, 0));
+			} else {
+				m_model.player().stunt().moveDelayed(-1, 0);
+			}
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
-			m_model.player().stunt().moveDelayed(1, 0);
+			if (m_shift) {
+				m_model.player().stunt().rotateDelayed((int) Utils.theta(1, 0));
+			} else {
+				m_model.player().stunt().moveDelayed(1, 0);
+			}
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_UP:
 		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
-			m_model.player().stunt().moveDelayed(0, -1);
+			if (m_shift) {
+				m_model.player().stunt().rotateDelayed((int) Utils.theta(0, -1));
+			} else {
+				m_model.player().stunt().moveDelayed(0, -1);
+			}
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_DOWN:
 		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
-			m_model.player().stunt().moveDelayed(0, 1);
+			if (m_shift) {
+				m_model.player().stunt().rotateDelayed((int) Utils.theta(0, 1));
+			} else {
+				m_model.player().stunt().moveDelayed(0, 1);
+			}
 			break;
 		}
 	}
-	
 
 	@Override
 	protected void released(Canvas canvas, int keyCode, char keyChar) {
@@ -105,11 +120,7 @@ public class Controller0 extends Controller {
 	@Override
 	protected void moved(Canvas canvas, int px, int py) {
 		m_model.mouse(px, py);
-		
 
 	}
 
-	
-
-	
 }

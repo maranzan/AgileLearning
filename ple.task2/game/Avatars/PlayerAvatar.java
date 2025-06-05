@@ -6,10 +6,12 @@ import java.awt.Polygon;
 import java.awt.geom.AffineTransform;
 
 import engine.model.Entity;
+import engine.model.Stunt.Motion;
+import engine.model.Stunt.Rotation;
 import engine.view.Avatar;
 import engine.view.View;
 
-public class PlayerAvatar extends Avatar{
+public class PlayerAvatar extends Avatar {
 
 	public PlayerAvatar(View v, Entity e) {
 		super(v, e);
@@ -19,8 +21,32 @@ public class PlayerAvatar extends Avatar{
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		this.zoom = zoom;
 		double d = e.orientation();
+		if (e.stunt.action() instanceof Motion) {
+//			System.out.println("alala zbi");
+			int nrows = ((Motion) e.stunt().action()).getR();
+			int ncols = ((Motion) e.stunt().action()).getC();
+
+			e.posX = e.col() + 0.5 + e.progression() * nrows;
+			e.posY = e.row() + 0.5 + e.progression() * ncols;
+
+		}
+		if (e.stunt.action() instanceof Rotation) {
+			int angle = ((Rotation) e.stunt().action()).getR();
+			int delta = (int) (e.orientation() - angle);
+			while (delta > 180) {
+				delta -= 360;
+			}
+			while (delta < -180) {
+				delta += 360;
+			}
+//			System.out.println("alala zbi");
+
+			double prog = e.progression();
+			d = e.orientation() - prog * delta;
+
+		}
+		this.zoom = zoom;
 		double rot = Math.toRadians(d);
 		Color oldColor = g.getColor();
 		AffineTransform saved = g.getTransform();

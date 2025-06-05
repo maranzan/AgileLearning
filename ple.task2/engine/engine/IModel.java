@@ -6,6 +6,7 @@ import engine.model.*;
 import engine.view.View;
 
 public interface IModel {
+	//int orientationTo(double ox, double oy, double x, double y);
 	int ncols();
 
 	int nrows();

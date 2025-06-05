@@ -35,6 +35,10 @@ public abstract class Entity {
 		m_orientation = normalize(o);
 		m_model.addAt(this);
 		Ut = new Utils();
+		posX = m_col;
+		posY = m_row;
+		posX += 0.5;
+		posY += 0.5;
 	}
 
 	public Stunt stunt() {
@@ -106,6 +110,10 @@ public abstract class Entity {
 		return continuous;
 	}
 	
+	public double progression() {
+		return stunt.progression;
+	}
+	
 	public void speed(double x,double y) {
 		if(!relocating) {
 			speedX = x/3;
@@ -131,10 +139,7 @@ public abstract class Entity {
 	protected abstract void subTick(int ms);
 	
 	public void tick(int ms) {
-		posX = m_col;
-		posY = m_row;
-		posX += 0.5;
-		posY += 0.5;
+		
 		subTick(ms);
 	}
 	
@@ -157,6 +162,8 @@ public abstract class Entity {
 	public Category category() {
 		return category;
 	}
+
+	
 
 
 	
