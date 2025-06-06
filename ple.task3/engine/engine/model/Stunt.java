@@ -61,7 +61,7 @@ public abstract class Stunt {
 	
 	
 
-	abstract public void move(double nrows, double ncols);
+	abstract public boolean move(double nrows, double ncols);
 
 	abstract public void rotate(double angle);
 
@@ -72,10 +72,11 @@ public abstract class Stunt {
 		boolean done;
 		int frame = 50;
 		int totalFrame = frame;
-		boolean moved;
+		boolean moved, fail;
 
 		public Motion(int nrows, int ncols, int duration) {
 			moved = false;
+			fail = false;
 			progression = 0;
 			this.nrows = nrows;
 			this.ncols = ncols;
@@ -88,7 +89,7 @@ public abstract class Stunt {
 		public void run() {
 			if(progression-progression%0.1 == (double)(totalFrame/2)/totalFrame && !moved) {
 				moved = true;
-				move(nrows, ncols);
+				fail = move(nrows, ncols);
 			}
 			if (frame <= 0) {
 				//System.out.println("fin");

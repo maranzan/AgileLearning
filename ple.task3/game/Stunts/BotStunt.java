@@ -12,8 +12,8 @@ public class BotStunt extends Stunt {
 	}
 
 	@Override
-	public void move(double nrows, double ncols) {
-		e.m_model.move(e, nrows, ncols);
+	public boolean move(double nrows, double ncols) {
+		return e.m_model.move(e, nrows, ncols);
 //		if (!(e.row() == e.targetx && e.col() == e.targety)) {
 //			e.speed(0, 0);
 //		}

@@ -39,7 +39,7 @@ public class BotAvatar extends Avatar{
 		if (e.stunt.action() instanceof Motion) {
 			int nrows = ((Motion) e.stunt().action()).getR();
 			int ncols = ((Motion) e.stunt().action()).getC();
-			if(e.progression()<0.5) {
+			if(e.progression()<=0.5) {
 
 				e.posY = e.col() + 0.5 + e.progression() * ncols;
 				e.posX = e.row() + 0.5 + e.progression() * nrows;

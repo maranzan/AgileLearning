@@ -31,16 +31,14 @@ public class Player extends Entity {
 			}
 
 	public void subCollision(Entity e) {
-		posX = m_col + 0.5;
-		posY = m_row + 0.5;
+		
 		speed(0, 0);
 		// System.out.println("Aïe j'ai pri un gro "+e.getClass().getSimpleName()+" ca fé mal de ouf sa mere");
 	}
 
 	public void shoot() {
-		Bullet b = new Bullet(m_model, m_col, m_row, (int) m_orientation);
-		b.posX = posX;
-		b.posY = posY;
+		double rad = Math.toRadians(m_orientation);
+		Bullet b = new Bullet(m_model,(int) (m_col+Math.sin(rad)),(int) (m_row+Math.cos(rad)), (int) m_orientation);
 	}
 	
 	private class PlayerCategory extends Category{

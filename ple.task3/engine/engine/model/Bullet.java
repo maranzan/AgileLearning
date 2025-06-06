@@ -11,50 +11,28 @@ import engine.view.Avatar;
 import engine.view.View;
 
 public class Bullet extends Entity {
-	int deathTimer = 100000;
-	boolean targetMode = false;
 	
-
-	public Bullet(Model m, int x, int y, int o) {
-		super(m, x, y, o);
-		posX = y;
-		posY = x;
-		double angleInRadians = Math.toRadians(m_orientation - 90);
-		speedX = -Math.sin(angleInRadians);
-		speedY = Math.cos(angleInRadians);
-		gravity = 1;
+	protected Bullet(Model m, int c, int r, int o) {
+		super(m, r, c, o);
 		stunt = new BulletStunt(m_model, this);
-		category = new BulletCategory();
+		speedX = 1;
+		speedY = 1;
 	}
-
+	
 	@Override
-	protected void subTick(int ms) {
-		m_model.move(this, speedX, speedY);
-		
-		deathTimer -= ms;
-		if (deathTimer < 0) {
-			die();
-			// m_model.removeAt(this);
-		}
-	}
-
 	public void subCollision(Entity e) {
-		/*
-		 * if(!e.getClass().equals(getClass())) { die(); }
-		 */
-		die();
-
-	}
-
-	public void die() {
 		speedX = 0;
 		speedY = 0;
 	}
-
-	public void speed(int x, int y) {
-		// vitesse constante
+	
+	
+	@Override
+	protected void subTick(int ms) {
+		double rad = Math.toRadians(m_orientation);
+		m_model.move(this,speedX*Math.cos(rad),speedY*Math.sin(rad));
 	}
-
+	
+	
 
 	@Override
 	public Stunt stunt() {
@@ -67,8 +45,8 @@ public class Bullet extends Entity {
 			super(m, e);
 		}
 
-		public void move(double nrows, double ncols) {
-			// TODO Auto-generated method stub
+		public boolean move(double nrows, double ncols) {
+			return false;
 			
 		}
 
@@ -102,5 +80,7 @@ public class Bullet extends Entity {
 		}
 		
 	}
+
+	
 	
 }

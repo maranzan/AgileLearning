@@ -12,8 +12,8 @@ public class PlayerStunt extends Stunt{
 	}
 	
 	@Override
-	public void move(double nrows, double ncols) {
-		e.m_model.move(e,(int)nrows,(int)ncols);
+	public boolean move(double nrows, double ncols) {
+		return e.m_model.move(e,(int)nrows,(int)ncols);
 
 	}
 
