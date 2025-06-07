@@ -8,7 +8,7 @@ import java.util.Iterator;
 
 import engine.IModel;
 import engine.model.Entity;
-import engine.model.Skin;
+import engine.model.Avatar;
 import engine.view.View;
 import oop.graphics.Canvas;
 
@@ -27,7 +27,7 @@ public class View0Player extends View {
 		// pas de mouvement venant des touches
 	}
 
-	protected void paintEntity(Graphics2D g, Entity p, int x, int y, Skin skin) {
+	protected void paintEntity(Graphics2D g, Entity p, int x, int y, Avatar skin) {
 		double d = p.orientation();
 		double rot = Math.toRadians(d);
 		Color oldColor = g.getColor();

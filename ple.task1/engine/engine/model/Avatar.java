@@ -4,11 +4,11 @@ import java.awt.Color;
 import java.awt.Polygon;
 
 
-public class Skin {
+public class Avatar {
 	private Polygon p;
 	private Color c;
 
-	public Skin(Polygon p, Color c) {
+	public Avatar(Polygon p, Color c) {
 		this.p = p;
 		this.c = c;
 	}

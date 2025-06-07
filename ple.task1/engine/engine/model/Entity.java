@@ -27,7 +27,7 @@ public abstract class Entity {
 	}
 
 
-	public abstract Skin skin();
+	public abstract Avatar skin();
 	
 	//e est l'entite rencontree
 	public abstract void subCollision(Entity e);

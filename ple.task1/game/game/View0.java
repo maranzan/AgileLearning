@@ -10,7 +10,7 @@ import engine.IModel;
 import engine.model.Bullet;
 import engine.model.Entity;
 import engine.model.Player;
-import engine.model.Skin;
+import engine.model.Avatar;
 import engine.view.View;
 import oop.graphics.Canvas;
 
@@ -30,7 +30,7 @@ public class View0 extends View {
 		oY -= y;
 	}
 
-	protected void paintEntity(Graphics2D g, Entity p, int x, int y, Skin skin) {
+	protected void paintEntity(Graphics2D g, Entity p, int x, int y, Avatar skin) {
 		double d = p.orientation();
 		double rot = Math.toRadians(d);
 		Color oldColor = g.getColor();

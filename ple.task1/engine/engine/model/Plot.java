@@ -10,7 +10,7 @@ public class Plot extends Entity {
 	}
 
 	@Override
-	public Skin skin() {
+	public Avatar skin() {
 		Polygon square = new Polygon();
 
 		// Define the side length of the square
@@ -25,7 +25,7 @@ public class Plot extends Entity {
 		for (int i = 0; i < xPoints.length; i++) {
 			square.addPoint(xPoints[i], yPoints[i]);
 		}
-		return new Skin(square,java.awt.Color.green);
+		return new Avatar(square,java.awt.Color.green);
 	}
 
 	@Override

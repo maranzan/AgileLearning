@@ -44,7 +44,7 @@ public class Bullet extends Entity {
   }
   
   @Override
-  public Skin skin() {
+  public Avatar skin() {
   	Polygon triangle = new Polygon();
   	
   	int cellsize = m_model.pxPerMeter();
@@ -56,7 +56,7 @@ public class Bullet extends Entity {
       triangle.addPoint(x1, y1);
       triangle.addPoint(x2, y2);
       triangle.addPoint(x3, y3);
-      return new Skin(triangle,java.awt.Color.RED);
+      return new Avatar(triangle,java.awt.Color.RED);
   }
 
 }
