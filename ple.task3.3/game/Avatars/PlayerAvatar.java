@@ -19,8 +19,8 @@ public class PlayerAvatar extends Avatar {
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		posX = e.x() + 0.5;
-		posY = e.y() + 0.5;
+		posX = e.x();
+		posY = e.y();
 		double d = e.orientation();
 		this.zoom = zoom;
 		double rot = Math.toRadians(d);

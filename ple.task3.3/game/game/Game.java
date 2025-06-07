@@ -35,9 +35,9 @@ public class Game {
 
 		m_controller = new Controller0(canvas, m_model, m_view);
 		
-		new Player(m_model, 15, 10, 0);
+		new Player(m_model, 1, 1, 0);
 		
-		new Robot(m_model, 25,10,180,0);
+		new Robot(m_model, 3,3,180,0);
 		
 		t = new Ticker(this);
 

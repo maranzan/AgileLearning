@@ -9,7 +9,7 @@ public abstract class Stunt {
 	protected Entity e;
 	protected Runnable action;
 	protected double progression;
-	protected double SPEEDNERF = 100;
+	protected double SPEEDNERF = 600;
 	protected double ACCNERF = 60;
 	protected double SPEEDLOSS = 0;
 	protected double moving = 0;
@@ -40,11 +40,11 @@ public abstract class Stunt {
 //		System.out.println(e.getClass().getSimpleName());
 //		System.out.println(e.stunt.getClass().getSimpleName());
 
-//		e.accX = R + L;
-//		e.accY = F + B;
+		e.accX = R + L;
+		e.accY = F + B;
 		
-		e.speedX = R + L;
-		e.speedY = F + B;
+//		e.speedX = R + L;
+//		e.speedY = F + B;
 
 		if (e.speedX < 5 && e.accX > 0) {
 			e.speedX += e.accX * ms / ACCNERF;

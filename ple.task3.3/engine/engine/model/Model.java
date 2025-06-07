@@ -71,30 +71,92 @@ public class Model implements IModel {
 		
 		tempc = normalize(tempc, ncols());
 		tempr = normalize(tempr, nrows());
-		if(x > 0 && e.x % 1 > 0) {
-			if (cell((int)e.x+1, (int)e.y) != null) {
-				e.collision(cell((int)e.x+1, (int)e.y));
-				tempr = e.x;
+		
+		boolean left = (e.x%1>0 && e.x%1<0.2);
+		boolean right = (e.x%1>0.8);
+		boolean up = (e.y%1>0 && e.y%1<0.2);
+		boolean down = (e.y%1>0.8);
+		if(up) {
+			if(y<0) {
+				if (cell((int)e.x, (int)e.y-1) != null) {
+					e.collision(cell((int)e.x, (int)e.y-1));
+					tempc = e.y;
+				}
+				if(left) {
+					if (cell((int)e.x-1, (int)e.y-1) != null) {
+						e.collision(cell((int)e.x-1, (int)e.y-1));
+						tempc = e.y;
+					}
+				}
+				if(right) {
+					if (cell((int)e.x+1, (int)e.y-1) != null) {
+						e.collision(cell((int)e.x+1, (int)e.y-1));
+						tempc = e.y;
+					}
+				}
 			}
 		}
-		if(x < 0 && e.x % 1 < 0) {
-			if (cell((int)e.x-1, (int)e.y) != null) {
-				e.collision(cell((int)e.x-1, (int)e.y));
-				tempr = e.x;
+		if(down) {
+			if(y>0) {
+				if (cell((int)e.x, (int)e.y+1) != null) {
+					e.collision(cell((int)e.x, (int)e.y+1));
+					tempc = e.y;
+				}
+				if(left) {
+					if (cell((int)e.x-1, (int)e.y+1) != null) {
+						e.collision(cell((int)e.x-1, (int)e.y+1));
+						tempc = e.y;
+					}
+				}
+				if(right) {
+					if (cell((int)e.x+1, (int)e.y+1) != null) {
+						e.collision(cell((int)e.x+1, (int)e.y+1));
+						tempc = e.y;
+					}
+				}
 			}
 		}
-		if(y > 0 && e.y % 1 > 0) {
-			if (cell((int)e.x, (int)e.y+1) != null) {
-				e.collision(cell((int)e.x, (int)e.y+1));
-				tempc = e.y;
+		if(right) {
+			if(x>0) {
+				if (cell((int)e.x+1, (int)e.y) != null) {
+					e.collision(cell((int)e.x+1, (int)e.y));
+					tempr = e.x;
+				}
+				if(up) {
+					if (cell((int)e.x+1, (int)e.y-1) != null) {
+						e.collision(cell((int)e.x+1, (int)e.y-1));
+						tempr = e.x;
+					}
+				}
+				if(down) {
+					if (cell((int)e.x+1, (int)e.y+1) != null) {
+						e.collision(cell((int)e.x+1, (int)e.y+1));
+						tempr = e.x;
+					}
+				}
 			}
 		}
-		if(y < 0 && e.y % 1 < 0) {
-			if (cell((int)e.x, (int)e.y-1) != null) {
-				e.collision(cell((int)e.x, (int)e.y-1));
-				tempc = e.y;
+		if(left) {
+			if(x<0) {
+				if (cell((int)e.x-1, (int)e.y) != null) {
+					e.collision(cell((int)e.x-1, (int)e.y));
+					tempr = e.x;
+				}
+				if(up) {
+					if (cell((int)e.x-1, (int)e.y-1) != null) {
+						e.collision(cell((int)e.x-1, (int)e.y-1));
+						tempr = e.x;
+					}
+				}
+				if(down) {
+					if (cell((int)e.x-1, (int)e.y+1) != null) {
+						e.collision(cell((int)e.x-1, (int)e.y+1));
+						tempr = e.x;
+					}
+				}
 			}
 		}
+		
 		m_grid[(int)e.x][(int)e.y] = null;
 		m_grid[(int)tempr][(int)tempc] = e;
 		e.x = tempr;

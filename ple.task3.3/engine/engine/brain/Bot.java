@@ -25,16 +25,16 @@ public abstract class Bot implements IBot {
 		}
 		int c = e.col();
 		int r = e.row();
-		if(d.equals(Direction.E)) {
+		if(d.degrees()== Direction.E.degrees()) {
 			return e.m_model.cell(r+1,c);
 		}
-		if(d.equals(Direction.S)) {
+		if(d.degrees()== Direction.S.degrees()) {
 			return e.m_model.cell(r,c+1);
 		}
-		if(d.equals(Direction.W)) {
+		if(d.degrees()== Direction.W.degrees()) {
 			return e.m_model.cell(r-1,c);
 		}
-		if(d.equals(Direction.N)) {
+		if(d.degrees()== Direction.N.degrees()) {
 			return e.m_model.cell(r,c-1);
 		}
 		return null;
