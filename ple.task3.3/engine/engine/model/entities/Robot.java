@@ -24,6 +24,7 @@ public class Robot extends Entity {
 
 	
 	protected void subTick(int ms) {
+
 //
 		}
 

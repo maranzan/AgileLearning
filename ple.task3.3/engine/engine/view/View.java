@@ -102,7 +102,7 @@ public abstract class View implements IView {
 		g.translate(oX, oY);
 		g.setColor(java.awt.Color.GRAY);
 		g.fillRect(0, 0, m_model.nrows()*pxPerMeter()*zoom, m_model.ncols()*pxPerMeter()*zoom);
-		debugMode(g);
+		//debugMode(g);
 		subPaint(g,oX,oY,zoom);
 		
 		g.scale(zoom, zoom);

@@ -25,8 +25,8 @@ public class BotAvatar extends Avatar{
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		posX = e.x() + 0.5;
-		posY = e.y() + 0.5;
+		posX = e.x();
+		posY = e.y();
 
 		if(e.bot.getClass().getSimpleName().equals("WalkerBot")) {
 			color = java.awt.Color.CYAN;

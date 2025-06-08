@@ -163,8 +163,8 @@ public class Model implements IModel {
 		e.y = tempc;
 	}
 
-	public Entity cell(int x, int y) {
-		return m_grid[(int) normalize(x, nrows())][(int) normalize(y, ncols())];
+	public Entity cell(int xn, int yn) {
+		return m_grid[(int) normalize(xn, nrows())][(int) normalize(yn, ncols())];
 	}
 
 	

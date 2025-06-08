@@ -9,22 +9,38 @@ import engine.model.Entity;
 import engine.view.Avatar;
 import engine.view.View;
 
-public class BulletAvatar extends Avatar{
+public class BulletAvatar extends Avatar {
+	public Color color;
+	
 	public BulletAvatar(View v, Entity e) {
 		super(v, e);
+		e.avatar = this;
+		color = java.awt.Color.RED;
 	}
+
+	double zoom;
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		posY = e.col() + 0.5;
-		posX = e.row() + 0.5;
+		posX = e.x();
+		posY = e.y();
+
+		if (e.bot.getClass().getSimpleName().equals("WalkerBot")) {
+			color = java.awt.Color.CYAN;
+		}
+		if (e.bot.getClass().getSimpleName().equals("TrackerBot")) {
+			color = java.awt.Color.GREEN;
+
+		}
 		double d = e.orientation();
+
+		this.zoom = zoom;
 		double rot = Math.toRadians(d);
 		Color oldColor = g.getColor();
 		AffineTransform saved = g.getTransform();
-		g.translate(posX * e.m_model.pxPerMeter(), posY * e.m_model.pxPerMeter());
+		g.translate(posX * e.m_model.m_view.pxPerMeter(), posY * e.m_model.m_view.pxPerMeter());
 		g.rotate(rot);
-		g.setColor(java.awt.Color.RED);
+		g.setColor(color);
 		g.fillPolygon(triangle());
 		g.setTransform(saved);
 		g.setColor(oldColor);
@@ -36,7 +52,7 @@ public class BulletAvatar extends Avatar{
 
 		triangle = new Polygon();
 
-		int cellsize = e.m_model.pxPerMeter();
+		int cellsize = e.m_model.view().pxPerMeter();
 		int y1 = 0, x1 = cellsize / 5;
 		int y2 = cellsize / 5, x2 = -cellsize / 5;
 		int y3 = -cellsize / 5, x3 = -cellsize / 5;

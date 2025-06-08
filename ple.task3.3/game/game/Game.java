@@ -5,6 +5,7 @@ import java.util.Iterator;
 
 import engine.IModel.Config;
 import engine.controller.Controller;
+import engine.model.entities.Bullet;
 import engine.model.entities.Robot;
 import engine.model.Entity;
 import engine.model.Model;
@@ -26,7 +27,7 @@ public class Game {
 		this.m_canvas = canvas;
 
 		Config conf = new Config();
-		conf.tore = false;
+		conf.tore = true;
 
 		m_model = new Model(ncols, nrows);
 		m_model.config(conf); // configure before adding entities
@@ -37,7 +38,9 @@ public class Game {
 		
 		new Player(m_model, 1, 1, 0);
 		
-		new Robot(m_model, 3,3,180,0);
+		new Robot(m_model, 10,3,180,0);
+		
+		new Bullet(m_model, 10, 10, 0);
 		
 		t = new Ticker(this);
 

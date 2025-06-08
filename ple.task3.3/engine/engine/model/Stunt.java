@@ -2,6 +2,7 @@ package engine.model;
 
 import engine.brain.Bot;
 import engine.brain.Direction;
+import engine.model.entities.Bullet;
 import oop.tasks.Task;
 
 public abstract class Stunt {
@@ -12,7 +13,7 @@ public abstract class Stunt {
 	protected double SPEEDNERF = 600;
 	protected double ACCNERF = 60;
 	protected double SPEEDLOSS = 0;
-	protected double moving = 0;
+	protected double moving = 0.0;
 	protected Direction dir = Direction.E;
 
 	protected Stunt(Model m, Entity e) {
@@ -26,9 +27,8 @@ public abstract class Stunt {
 	}
 
 	public void shoot() {
-		double rad = Math.toRadians(e.m_orientation);
-		// Bullet b = new Bullet(e.m_model, (e.x + Math.sin(rad)), (e.y +
-		// Math.cos(rad)), e.m_orientation);
+		new Bullet(e.m_model, e.x, e.y, e.m_orientation);
+
 	}
 
 	public void rotate(double d) {
@@ -43,6 +43,8 @@ public abstract class Stunt {
 		e.accX = R + L;
 		e.accY = F + B;
 		
+
+
 //		e.speedX = R + L;
 //		e.speedY = F + B;
 
@@ -58,9 +60,9 @@ public abstract class Stunt {
 		if (e.speedY > -5 && e.accY < 0) {
 			e.speedY += e.accY * ms / ACCNERF;
 		}
-		//ralenti avec le temps
-		e.speedX = e.speedX*(1-SPEEDLOSS*ms);
-		e.speedY = e.speedY*(1-SPEEDLOSS*ms);
+		// ralenti avec le temps
+		e.speedX = e.speedX * (1 - SPEEDLOSS * ms);
+		e.speedY = e.speedY * (1 - SPEEDLOSS * ms);
 		move(e.speedX * ms / SPEEDNERF, e.speedY * ms / SPEEDNERF);
 	}
 
@@ -87,11 +89,16 @@ public abstract class Stunt {
 	}
 
 	public void move(Direction r2) {
-		if(moving<=0) {
-			moving = 1;
-			dir = r2.cardinalOf(e);
+		r2 = r2.cardinalOf(e);
+		if (e.m_orientation != r2.degrees()) {
+			recenter();
 		}
-	
+		e.m_orientation = r2.degrees();
+	}
+
+	private void recenter() {
+		e.x = e.m_row + 0.5;
+		e.y = e.m_col + 0.5;
 
 	}
 

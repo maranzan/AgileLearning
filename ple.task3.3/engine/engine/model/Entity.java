@@ -1,6 +1,8 @@
 package engine.model;
 
 import engine.brain.Bot;
+import engine.brain.Direction;
+import engine.model.entities.Bullet;
 import engine.view.Avatar;
 
 public abstract class Entity {
@@ -11,7 +13,7 @@ public abstract class Entity {
 	public double speedX = 0;
 	public double speedY = 0;
 	protected double accX = 0, accY = 0;
-	
+
 	public double m_orientation;
 
 	protected Category category;
@@ -19,21 +21,22 @@ public abstract class Entity {
 	public Avatar avatar;
 	protected Stunt stunt;
 
-	protected Entity(Model m, int r, int c, int o) {
+	protected Entity(Model m, double r, double c, double o) {
 		m_model = m;
-		x = r;
-		y = c;
+		x = r + 0.5;
+		y = c + 0.5;
 		m_row = (int) x;
 		m_col = (int) y;
 		m_orientation = normalize(o);
+
 		m_model.addAt(this);
 	}
 
 	protected abstract void subTick(int ms);
 
 	public void tick(int ms) {
-		m_row = (int) x;
-		m_col = (int) y;
+		m_row = (int) (x-0.1);
+		m_col = (int) (y-0.1);
 		subTick(ms);
 		stunt.tick(ms);
 	}
@@ -99,13 +102,15 @@ public abstract class Entity {
 	public Category category() {
 		return category;
 	}
-	
+
 	public double x() {
 		return x;
 	}
+
 	public double y() {
 		return y;
 	}
+	
 	
 
 }

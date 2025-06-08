@@ -10,6 +10,12 @@ public class WalkerBot extends Bot {
 	}
 
 	public void think(int ms) {
+		//System.out.println(e.x() + " " + e.y());
+//		System.out.println((int)e.row() + " " + (int)e.col());
+//		System.out.println(cell(Direction.F));
+		if((e.x()%1 > 0.6 || e.x()%1 < 0.4 || e.y()%1 > 0.6 || e.y()%1 < 0.4)) {
+			return;
+		}
 		if (cell(Direction.F) == null) {
 			e.stunt().move(Direction.F);
 			return;
