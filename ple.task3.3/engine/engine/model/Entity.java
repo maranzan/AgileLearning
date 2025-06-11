@@ -1,6 +1,7 @@
 package engine.model;
 
 import engine.brain.Bot;
+import engine.brain.Category;
 import engine.brain.Direction;
 import engine.model.entities.Bullet;
 import engine.view.Avatar;
@@ -19,7 +20,7 @@ public abstract class Entity {
 	protected Category category;
 	public Bot bot;
 	public Avatar avatar;
-	protected Stunt stunt;
+	public Stunt stunt;
 
 	protected Entity(Model m, double r, double c, double o) {
 		m_model = m;

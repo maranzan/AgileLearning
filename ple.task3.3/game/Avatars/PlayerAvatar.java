@@ -4,12 +4,21 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
 import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.awt.image.ImageObserver;
+import java.io.File;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 
 import engine.model.Entity;
+import engine.model.Stunt.Rotation;
 import engine.view.Avatar;
 import engine.view.View;
 
 public class PlayerAvatar extends Avatar {
+	public Color color;
+
 
 	public PlayerAvatar(View v, Entity e) {
 		super(v, e);
@@ -19,9 +28,23 @@ public class PlayerAvatar extends Avatar {
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		posX = e.x();
-		posY = e.y();
+		posY = e.col() + 0.5;
+		posX = e.row() + 0.5;
 		double d = e.orientation();
+		if (e.stunt.action() instanceof Rotation) {
+			int angle = ((Rotation) e.stunt().action()).getR();
+			int delta = (int) (e.orientation() - angle);
+			while (delta > 180) {
+				delta -= 360;
+			}
+			while (delta < -180) {
+				delta += 360;
+			}
+
+			double prog = e.progression();
+			d = e.orientation() - prog * delta;
+
+		}
 		this.zoom = zoom;
 		double rot = Math.toRadians(d);
 		Color oldColor = g.getColor();
@@ -32,7 +55,6 @@ public class PlayerAvatar extends Avatar {
 		g.fillPolygon(triangle());
 		g.setTransform(saved);
 		g.setColor(oldColor);
-
 	}
 
 	private Polygon triangle() {

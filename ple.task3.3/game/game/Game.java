@@ -40,7 +40,6 @@ public class Game {
 		
 		new Robot(m_model, 10,3,180,0);
 		
-		new Bullet(m_model, 10, 10, 0);
 		
 		t = new Ticker(this);
 

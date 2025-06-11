@@ -1,6 +1,6 @@
 package Categories;
 
-import engine.model.Category;
+import engine.brain.Category;
 
 public class BotCategory extends Category{
 

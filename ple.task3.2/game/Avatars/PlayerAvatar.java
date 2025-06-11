@@ -49,7 +49,6 @@ public class PlayerAvatar extends Avatar {
 			while (delta < -180) {
 				delta += 360;
 			}
-//			System.out.println("alala zbi");
 
 			double prog = e.progression();
 			d = e.orientation() - prog * delta;

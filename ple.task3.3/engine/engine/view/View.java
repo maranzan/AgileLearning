@@ -26,14 +26,12 @@ public abstract class View implements IView {
 	protected double oY = 0;
 	protected double speedX = 0;
 	protected double speedY = 0;
-	private Utils Ut;
 	
 
 	protected View(Canvas canvas, IModel model) {
 		m_canvas = canvas;
 		m_model = model;
 		model.setView(this);
-		Ut = new Utils();
 	}
 
 	public abstract void focus(int px, int py);
@@ -102,7 +100,7 @@ public abstract class View implements IView {
 		g.translate(oX, oY);
 		g.setColor(java.awt.Color.GRAY);
 		g.fillRect(0, 0, m_model.nrows()*pxPerMeter()*zoom, m_model.ncols()*pxPerMeter()*zoom);
-		//debugMode(g);
+		debugMode(g);
 		subPaint(g,oX,oY,zoom);
 		
 		g.scale(zoom, zoom);

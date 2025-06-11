@@ -1,14 +1,14 @@
 package engine.brain;
 
 import engine.brain.IBrain.IBot;
-import engine.model.Category;
 import engine.model.Entity;
 
 public abstract class Bot implements IBot {
 	protected Brain b;
 	protected Entity e;
+	Mode mode;
 
-	protected Bot(Brain b, Entity e) {
+	public Bot(Brain b, Entity e) {
 		this.b = b;
 		this.e = e;
 		e.bot = this;
@@ -40,6 +40,28 @@ public abstract class Bot implements IBot {
 		return null;
 	}
 
+	protected Entity cell(Direction d, int i) {
+		if(d.getClass().equals(Direction.F.getClass()) ) {
+			d = d.cardinalOf(e);
+		}
+		int c = e.col();
+		int r = e.row();
+		for(int j = 0; j<i ; j++) {
+			if(d.degrees()== Direction.E.degrees()) {
+				return e.m_model.cell(r+1,c);
+			}
+			if(d.degrees()== Direction.S.degrees()) {
+				return e.m_model.cell(r,c+1);
+			}
+			if(d.degrees()== Direction.W.degrees()) {
+				return e.m_model.cell(r-1,c);
+			}
+			if(d.degrees()== Direction.N.degrees()) {
+				return e.m_model.cell(r,c-1);
+			}
+		}
+		return null;
+	}
 	protected Entity cell(Direction d, Category c) {
 		if(d.getClass().equals(Direction.F.getClass()) ) {
 			d = d.cardinalOf(e);
@@ -52,6 +74,12 @@ public abstract class Bot implements IBot {
 	}
 	
 	
+	
 
 	protected Entity closest(Category c) { return e.m_model.player(); }
+
+	public boolean cell(Direction dir, int radius, engine.brain.Category cat) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }

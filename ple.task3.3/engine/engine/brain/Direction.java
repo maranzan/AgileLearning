@@ -14,6 +14,7 @@ public abstract class Direction {
 	public static final Direction B; // backward
 	public static final Direction L; // left
 	public static final Direction R; // right
+	public static final Direction HERE;
 
 	public abstract boolean isRelative();
 
@@ -35,11 +36,14 @@ public abstract class Direction {
 		B = new Relative(180);
 		L = new Relative(270);
 		R = new Relative(90);
+		HERE = new Here(0) ;
 		}
 	
 	protected Direction(int a) {
 		angle = a;
 	}
+	
+
 	// must be static
 	// should be private
 	private static class Absolute extends Direction {
@@ -168,7 +172,45 @@ public abstract class Direction {
 			return d;
 		}
 	}
+	
+	private static class Here extends Direction {
+
+		protected Here(int a) {
+			super(a);
+		}
+
+		@Override
+		public boolean isRelative() {
+			return true;
+		}
+
+		@Override
+		public int degrees() {
+			throw new IllegalStateException();
+		}
+
+		@Override
+		public boolean equals(Direction d) {
+			return d.getClass().getSimpleName() == "Here";
+		}
+
+		@Override
+		public Direction rotate(int angle) {
+			return null;
+		}
+
+		@Override
+		public Direction cardinalOf(Entity d) {
+			return this;
+		}
+
+		@Override
+		public Direction cardinalOf(int dir) {
+			return this;
+		}}
 }
+
+
 	
 	
 	

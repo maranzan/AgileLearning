@@ -16,7 +16,7 @@ public class Model implements IModel {
 	private List<Entity> m_entities;
 	public View m_view;
 	private Config m_conf;
-	public Brain brain;
+	public Brain brain; //TODO
 	
 	public Model(int nr, int nc) {
 		m_nrows = nr;
@@ -29,11 +29,8 @@ public class Model implements IModel {
 	public void tick(int ms) {
 		brain.think(ms);
 		m_view.moveBySpeed(ms);
-		Iterator i = entities();
-		while (i.hasNext()) {
-			Entity e = (Entity) i.next();
+		for (Entity e : m_entities)
 			e.tick(ms);
-		}
 	}
 
 	/*
@@ -81,17 +78,20 @@ public class Model implements IModel {
 				if (cell((int)e.x, (int)e.y-1) != null) {
 					e.collision(cell((int)e.x, (int)e.y-1));
 					tempc = e.y;
+					e.speedY = 0;
 				}
 				if(left) {
 					if (cell((int)e.x-1, (int)e.y-1) != null) {
 						e.collision(cell((int)e.x-1, (int)e.y-1));
 						tempc = e.y;
+						e.speedY = 0;
 					}
 				}
 				if(right) {
 					if (cell((int)e.x+1, (int)e.y-1) != null) {
 						e.collision(cell((int)e.x+1, (int)e.y-1));
 						tempc = e.y;
+						e.speedY = 0;
 					}
 				}
 			}
@@ -101,17 +101,20 @@ public class Model implements IModel {
 				if (cell((int)e.x, (int)e.y+1) != null) {
 					e.collision(cell((int)e.x, (int)e.y+1));
 					tempc = e.y;
+					e.speedY = 0;
 				}
 				if(left) {
 					if (cell((int)e.x-1, (int)e.y+1) != null) {
 						e.collision(cell((int)e.x-1, (int)e.y+1));
 						tempc = e.y;
+						e.speedY = 0;
 					}
 				}
 				if(right) {
 					if (cell((int)e.x+1, (int)e.y+1) != null) {
 						e.collision(cell((int)e.x+1, (int)e.y+1));
 						tempc = e.y;
+						e.speedY = 0;
 					}
 				}
 			}
@@ -121,17 +124,22 @@ public class Model implements IModel {
 				if (cell((int)e.x+1, (int)e.y) != null) {
 					e.collision(cell((int)e.x+1, (int)e.y));
 					tempr = e.x;
+					e.speedX = 0;
 				}
 				if(up) {
 					if (cell((int)e.x+1, (int)e.y-1) != null) {
 						e.collision(cell((int)e.x+1, (int)e.y-1));
 						tempr = e.x;
+						e.speedX = 0;
+
 					}
 				}
 				if(down) {
 					if (cell((int)e.x+1, (int)e.y+1) != null) {
 						e.collision(cell((int)e.x+1, (int)e.y+1));
 						tempr = e.x;
+						e.speedX = 0;
+
 					}
 				}
 			}
@@ -141,17 +149,23 @@ public class Model implements IModel {
 				if (cell((int)e.x-1, (int)e.y) != null) {
 					e.collision(cell((int)e.x-1, (int)e.y));
 					tempr = e.x;
+					e.speedX = 0;
+
 				}
 				if(up) {
 					if (cell((int)e.x-1, (int)e.y-1) != null) {
 						e.collision(cell((int)e.x-1, (int)e.y-1));
 						tempr = e.x;
+						e.speedX = 0;
+
 					}
 				}
 				if(down) {
 					if (cell((int)e.x-1, (int)e.y+1) != null) {
 						e.collision(cell((int)e.x-1, (int)e.y+1));
 						tempr = e.x;
+						e.speedX = 0;
+
 					}
 				}
 			}

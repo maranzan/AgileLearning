@@ -2,6 +2,7 @@ package engine.model;
 
 
 import Stunts.PlayerStunt;
+import engine.brain.Category;
 import engine.brain.PlayerBot;
 
 public class Player extends Entity {

@@ -2,6 +2,7 @@ package engine.model;
 
 import engine.brain.Bot;
 import engine.brain.Direction;
+import engine.model.Stunt.Rotation;
 import engine.model.entities.Bullet;
 import oop.tasks.Task;
 
@@ -31,10 +32,31 @@ public abstract class Stunt {
 
 	}
 
-	public void rotate(double d) {
-		e.m_orientation = e.normalize(e.m_orientation + d);
-
+	public boolean rotate(double d) {
+			if (action == null) {
+				int delta = (int) (e.orientation()-d);
+				while(delta>180) {
+					delta -= 360;
+				}
+				while(delta<-180) {
+					delta+= 360;
+				}
+				if(Math.abs(delta)>90) {
+					this.action = new Rotation((int)d, 200);
+				}
+				else {
+					this.action = new Rotation((int)d, 100);
+				}
+				
+				return true;
+			}
+			return false;
+		}
+	
+	public void rotate2(double d) {
+		e.rotate(d);
 	}
+		//e.m_orientation = e.normalize(e.m_orientation + d);
 
 	public void tick(int ms) {
 //		System.out.println(e.getClass().getSimpleName());
@@ -99,6 +121,47 @@ public abstract class Stunt {
 	private void recenter() {
 		e.x = e.m_row + 0.5;
 		e.y = e.m_col + 0.5;
+
+	}
+
+	public void move(Direction d, int i) {
+		for(int j = 0; j<i; j++) {
+			move(d);
+		}
+	}
+	
+	public class Rotation implements Runnable {
+		private int nrows, ncols, delay;
+		int frame;
+		int totalFrame;
+		int angle;
+		
+		public Rotation(int angle, int duration) {
+			progression = 0;
+			this.angle = angle;
+			frame = 100;
+			totalFrame = frame;
+
+			this.delay = duration / totalFrame;
+			Task.task().post(this, delay);
+		}
+		
+		public int getR() {
+			return this.angle;
+		}
+
+		@Override
+		public void run() {
+			if (frame <= 0) {
+				rotate2(angle);
+				action = null;
+			} else {
+				frame -= 1;
+				progression += 1.0/totalFrame;
+				Task.task().post(this, delay);
+			}
+
+		}
 
 	}
 
