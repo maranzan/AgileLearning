@@ -2,6 +2,7 @@ package game;
 
 import engine.IModel;
 import engine.controller.Controller;
+import engine.utils.Utils;
 import engine.view.View;
 import oop.graphics.Canvas;
 
@@ -32,7 +33,7 @@ public class Controller0 extends Controller {
 		case oop.graphics.VirtualKeyCodes.VK_LEFT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_LEFT:
 			if (m_shift) {
-				m_model.player().stunt().rotate(-90);
+				m_model.player().stunt().rotate((int) Utils.theta(-1, 0));
 			} else {
 				m_model.player().stunt().L(-1);
 			}
@@ -40,7 +41,7 @@ public class Controller0 extends Controller {
 		case oop.graphics.VirtualKeyCodes.VK_RIGHT:
 		case oop.graphics.VirtualKeyCodes.VK_KP_RIGHT:
 			if (m_shift) {
-				m_model.player().stunt().rotate(90);
+				m_model.player().stunt().rotate((int) Utils.theta(1, 0));
 			} else {
 				m_model.player().stunt().R(1);
 			}
@@ -49,12 +50,18 @@ public class Controller0 extends Controller {
 		case oop.graphics.VirtualKeyCodes.VK_KP_UP:
 			if (!m_shift) {
 				m_model.player().stunt().F(-1);
+			}else {
+				m_model.player().stunt().rotate((int) Utils.theta(0, -1));
+
 			}
 			break;
 		case oop.graphics.VirtualKeyCodes.VK_DOWN:
 		case oop.graphics.VirtualKeyCodes.VK_KP_DOWN:
 			if (!m_shift) {
 				m_model.player().stunt().B(1);
+			}
+			else {
+				m_model.player().stunt().rotate((int) Utils.theta(0, 1));
 			}
 			break;
 		}

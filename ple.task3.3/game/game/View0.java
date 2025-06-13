@@ -83,8 +83,6 @@ public class View0 extends View {
 
 	@Override
 	public void death(Entity e) {
-		System.out.println("je meurs"+e.getClass().getSimpleName());
-
 		listA.remove(e.avatar);
 		
 	}

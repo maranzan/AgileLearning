@@ -27,7 +27,6 @@ public abstract class Stunt {
 	
 	public boolean rotateDelayed(int angle) {
 		//e.m_orientation = angle;
-
 		if (action == null) {
 			int delta = (int) (e.orientation()-angle);
 			while(delta>180) {

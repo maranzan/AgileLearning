@@ -17,19 +17,19 @@ public class WalkerBot extends Bot {
 			return;
 		}
 		if (cell(Direction.F) == null) {
-			e.stunt().move(Direction.F);
+			e.stunt().move(Direction.F,1);
 			return;
 		}
 		if (cell(Direction.R) == null) {
-			e.stunt().move(Direction.R);
+			e.stunt().move(Direction.R,1);
 			return;
 		}
 		if (cell(Direction.B) == null) {
-			e.stunt().move(Direction.B);
+			e.stunt().move(Direction.B,1);
 			return;
 		}
 		if (cell(Direction.L) == null) {
-			e.stunt().move(Direction.L);
+			e.stunt().move(Direction.L,1);
 			return;
 		}
 	}

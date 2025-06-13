@@ -4,28 +4,19 @@ import java.util.List;
 
 import engine.model.Entity;
 
-class Mode {
-	State state;
-	List<Transition> transitions;
 
-	void add(ConditionGAL condition, ActionGAL action, State cible) {
-		Transition t = new Transition();
-		t.action = action;
-		t.condition = condition;
-		transitions.add(t);
-	}
-}
 
 class FSM {
-	Bot bot;
-	Mode current;
+	//Bot bot;
+	//Mode current;
 	List<Mode> modes;
 
 	public FSM(Bot b) {
 		this.bot = b;
 	}
 
-	boolean transit() {
+	boolean transit(Bot b) {
+		b.state 
 		for (Transition t : current.transitions) {
 			if (t.condition.eval(bot.e)) {
 				t.action.exec(bot.e);
@@ -54,6 +45,17 @@ class FSM {
 			}
 		}
 		return current;
+	}
+}
+class Mode {
+	State state;
+	List<Transition> transitions;
+
+	void add(ConditionGAL condition, ActionGAL action, State cible) {
+		Transition t = new Transition();
+		t.action = action;
+		t.condition = condition;
+		transitions.add(t);
 	}
 }
 

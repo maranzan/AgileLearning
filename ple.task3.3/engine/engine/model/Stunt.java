@@ -2,6 +2,7 @@ package engine.model;
 
 import engine.brain.Bot;
 import engine.brain.Direction;
+import engine.model.Stunt.Motion;
 import engine.model.Stunt.Rotation;
 import engine.model.entities.Bullet;
 import oop.tasks.Task;
@@ -54,7 +55,7 @@ public abstract class Stunt {
 		}
 	
 	public void rotate2(double d) {
-		e.rotate(d);
+		e.face(d);
 	}
 		//e.m_orientation = e.normalize(e.m_orientation + d);
 
@@ -110,12 +111,14 @@ public abstract class Stunt {
 		L = l;
 	}
 
-	public void move(Direction r2) {
+	public void move(Direction r2, int i) {
 		r2 = r2.cardinalOf(e);
 		if (e.m_orientation != r2.degrees()) {
 			recenter();
 		}
 		e.m_orientation = r2.degrees();
+		double rad = Math.toRadians(e.m_orientation);
+		moveDelayed(Math.cos(rad), Math.sin(rad));
 	}
 
 	private void recenter() {
@@ -124,10 +127,13 @@ public abstract class Stunt {
 
 	}
 
-	public void move(Direction d, int i) {
-		for(int j = 0; j<i; j++) {
-			move(d);
+	
+	public boolean moveDelayed(double nrows, double ncols) {
+		if (action == null) {
+			this.action = new Motion(nrows, ncols, Math.abs(100*nrows) + Math.abs(100*ncols));
+			return true;
 		}
+		return false;
 	}
 	
 	public class Rotation implements Runnable {
@@ -165,4 +171,49 @@ public abstract class Stunt {
 
 	}
 
+	public class Motion implements Runnable {
+		private double nrows, ncols;
+		private int delay;
+		boolean done;
+		int frame = 50;
+		int totalFrame = frame;
+		boolean moved, fail;
+
+		public Motion(double nrows, double ncols, double d) {
+			moved = false;
+			fail = false;
+			progression = 0;
+			this.nrows = nrows;
+			this.ncols = ncols;
+
+			this.delay = (int) (d / totalFrame); // half-duration
+			Task.task().post(this, delay);
+		}
+
+		@Override
+		public void run() {
+			if(progression-progression%0.1 == (double)(totalFrame/2)/totalFrame && !moved) {
+				moved = true;
+				e.m_orientation +=0.1;
+				move(nrows/totalFrame, ncols/totalFrame);
+			}
+			if (frame <= 0) {
+				//System.out.println("fin");
+				//move(nrows, ncols);
+				action = null;
+			} else {
+				frame -= 1;
+				progression += 1.0/totalFrame;
+				Task.task().post(this, delay);
+			}
+
+		}
+		public double getR() {
+			return this.nrows;
+		}
+		public double getC() {
+			return this.ncols;
+		}
+
+	}
 }

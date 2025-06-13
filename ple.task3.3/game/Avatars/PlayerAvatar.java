@@ -28,8 +28,8 @@ public class PlayerAvatar extends Avatar {
 
 	@Override
 	public void render(Graphics2D g, float zoom) {
-		posY = e.col() + 0.5;
-		posX = e.row() + 0.5;
+		posY = e.y();
+		posX = e.x();
 		double d = e.orientation();
 		if (e.stunt.action() instanceof Rotation) {
 			int angle = ((Rotation) e.stunt().action()).getR();

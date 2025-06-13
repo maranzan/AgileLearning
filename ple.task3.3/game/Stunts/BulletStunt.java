@@ -10,7 +10,7 @@ public class BulletStunt extends Stunt {
 
 	public BulletStunt(Model m, Entity e) {
 		super(m, e);
-		SPEEDNERF = 50;
+		SPEEDNERF = 100;
 	}
 
 	@Override

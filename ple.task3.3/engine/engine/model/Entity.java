@@ -11,8 +11,7 @@ public abstract class Entity {
 	protected int m_row, m_col;
 
 	protected double x, y;
-	public double speedX = 0;
-	public double speedY = 0;
+	public double speedX = 0, speedY = 0;;
 	protected double accX = 0, accY = 0;
 
 	public double m_orientation;

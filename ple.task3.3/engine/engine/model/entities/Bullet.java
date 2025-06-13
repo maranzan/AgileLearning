@@ -16,7 +16,7 @@ public class Bullet extends Entity {
 	
 	@Override
 	public void subCollision(Entity e) {
-		//e.die();
+		e.die();
 		speedX = 0;
 		speedY = 0;
 	}

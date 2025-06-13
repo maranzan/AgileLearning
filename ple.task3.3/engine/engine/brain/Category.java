@@ -20,7 +20,7 @@ public abstract class Category {
 	public static final Category ADVERSARY = new BotCategory() ;
     // les alliés du player
 	public static final Category TEAM = new PlayerCategory() ;
-	
+
 	//TODO
 }
 
